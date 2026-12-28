@@ -1,574 +1,178 @@
 ---
 layout: page
-title: Week 2 실습 - CLI 기초
+title: Week 2 실습 - 첫 웹앱과 안전 원칙
 nav_order: 10
 ---
 
-# Week 2 실습 - CLI 기초
+# Week 2 실습 - 첫 웹앱과 안전 원칙
 
-📖 개념 먼저 읽고 오셨나요? → [CLI 기초 가이드](https://arimons.github.io/vibe-coding/cli-guide/)
+> 이번 주 목표: 명령어를 외우지 않고 앱을 하나 만들고, **어디서 멈춰야 하는지** 압니다.
+
+| 시간 | 내용 |
+|---|---|
+| 15분 | [편안함의 대가](https://arimons.github.io/vibe-coding/safety-cases/): 실제 사고 세 건 이야기 |
+| 15분 | 다섯 가지 손, 허락 창에서 볼 세 가지 |
+| 10분 | [자료의 세 갈래 길](https://arimons.github.io/vibe-coding/data-routes/) |
+| 40분 | 첫 웹앱: 이미지 워터마크 |
+| 10분 | 바탕화면 바로가기 만들고, 껐다가 다시 켜보기 |
 
 ---
 
-## 📍 퀴즈: 명령어 맞히기
+## 1. 앱이 가진 다섯 가지 손
 
-아래 상황을 읽고 어떤 명령어를 써야 할지 생각해보세요.
+앱이 하는 일은 복잡해 보여도 다섯 가지뿐입니다. 개발자들은 앞의 네 가지를 묶어 CRUD(만들기, 읽기, 고치기, 지우기)라고 부릅니다. 여기에 **보내기**를 더했습니다. 한 번 나간 자료는 되돌릴 수 없기 때문입니다.
 
----
+| 손 | 틀렸을 때 | 지킬 것 | AI에게 할 말 |
+|---|---|---|---|
+| **1. 읽기** | 다시 읽으면 됨 | 읽어도 되는 자료인지 확인 | "이 폴더 안의 파일만 읽어." |
+| **2. 만들기** | 지우면 됨 | 새 파일로, 새 이름으로 | "결과는 '결과' 폴더에 새 파일로 저장해." |
+| **3. 고치기** | 원래 값이 사라짐 | 원본은 두고 복사본에서 | "바뀌는 줄을 먼저 보여주고, 내가 확인하면 저장해." |
+| **4. 지우기** | 못 돌아올 수 있음 | 지우지 말고 옮기기 | "지우지 말고 '지울 것' 폴더로 옮겨." |
+| **5. 보내기** | 회수할 수 없음 | 무엇이 어디로 가는지 먼저 | "인터넷으로 보내는 기능은 만들기 전에 물어봐." |
 
-**Q1.** 터미널을 열었는데 내가 지금 어느 폴더에 있는지 모르겠다.
+아래로 갈수록 되돌리기 어렵습니다. 그래서 규칙은 하나입니다.
+
+> **1-2번은 맡기고, 3번은 보고, 4-5번은 멈춘다.**
+
+### 허락 창이 뜨면 세 가지만 봅니다
+
+AI가 일을 하다가 "이 명령을 실행해도 될까요?"라고 물을 때가 있습니다. 명령을 읽지 못해도 괜찮습니다.
+
+1. **지우는 일인가?** 무엇이 지워지는지 묻고, 되돌릴 수 있을 때만 허락합니다.
+2. **설치하는 일인가?** 왜 필요한지, 진짜 있는 공식 부품인지 묻습니다.
+3. **밖으로 보내는 일인가?** 어떤 내용이 어디로 가는지 묻습니다.
+
+모르겠으면 그대로 붙여넣으세요.
+
+```text
+이 명령이 뭘 하는지, 되돌릴 수 있는지 쉬운 말로 알려줘.
+```
+
+### 연습: 맡길까, 볼까, 멈출까
 
 {::nomarkdown}
 <details>
+<summary>"작년 측정 파일 30개를 읽어서 평균을 표로 만들어줘"</summary>
+<p><strong>맡긴다.</strong> 읽기와 만들기입니다. 단, 그 파일을 AI에게 읽혀도 되는 자료인지는 먼저 봅니다.</p>
+</details>
 
-<summary>정답 보기</summary>
+<details>
+<summary>"파일 이름의 날짜 형식을 전부 통일해줘"</summary>
+<p><strong>본다.</strong> 고치기입니다. 바뀔 이름의 목록을 먼저 보여달라고 하고, 복사본에서 해봅니다.</p>
+</details>
 
-<pre><code class="language-powershell">pwd</code></pre>
-<p>현재 폴더의 전체 경로를 출력해줘요.</p>
+<details>
+<summary>"용량이 부족하니 필요 없는 파일을 정리해줘"</summary>
+<p><strong>멈춘다.</strong> 지우기입니다. "필요 없는"을 AI가 정하게 하면 안 됩니다. 실제로 비슷한 부탁이 드라이브 전체를 지운 사고로 이어졌습니다. "지우지 말고 목록만 보여줘"로 바꿉니다.</p>
+</details>
 
+<details>
+<summary>"팀원들이 볼 수 있게 이 앱을 인터넷에 올려줘"</summary>
+<p><strong>멈춘다.</strong> 보내기입니다. 팀원만 볼 수 있는지, 주소를 아는 누구나 볼 수 있는지 먼저 묻습니다.</p>
 </details>
 {:/nomarkdown}
 
 ---
 
-**Q2.** 현재 폴더 안에 어떤 파일과 폴더가 있는지 보고 싶다.
+## 2. 첫 웹앱: 이미지 워터마크
 
-{::nomarkdown}
-<details>
+보고서에 쓸 이미지 10장에 "Confidential"을 찍는 앱을 만듭니다. 결과가 맞는지 **눈으로 바로 보이기 때문에** 첫 앱으로 좋습니다.
 
-<summary>정답 보기</summary>
+### 준비
 
-<pre><code class="language-powershell">dir</code></pre>
-<p><code>dir</code>과 <code>ls</code> 둘 다 PowerShell에서 동작해요.</p>
+1. AI 작업 앱이 켜지는지 확인합니다. 아직이라면 [세팅 가이드](https://arimons.github.io/vibe-coding/antigravity-setup/)를 먼저 봅니다.
+2. 문서 폴더에 `첫웹앱`이라는 새 폴더를 만듭니다.
+3. 그 안에 `원본` 폴더를 만들고, 강의 자료의 `tutorials/week02-cli/practice/05_image_processing/`에서 `test_image_1.jpg`부터 `test_image_10.jpg`까지 **복사**해 넣습니다.
+4. AI 작업 앱에서 `첫웹앱` 폴더를 엽니다.
 
-</details>
-{:/nomarkdown}
+> 왜 새 폴더를 만들까요? AI는 열어준 폴더 안에서 일합니다. **열어준 만큼만 사고가 납니다.** 문서 폴더 전체나 바탕화면을 통째로 열지 마세요.
 
----
+### Step 1. 만들기
 
-**Q3.** `Desktop` 폴더 안에 `research` 폴더가 있고, 그 안에 `2024` 폴더가 있다. 한 번에 이동하려면?
+아래를 그대로 붙여넣습니다. [지시문 조각](https://arimons.github.io/vibe-coding/prompt-snippets/) 1, 3, 4, 7번을 미리 붙여두었습니다.
 
-{::nomarkdown}
-<details>
+```text
+이미지를 여러 장 올리면 "Confidential" 워터마크를 찍어주는 도구를 만들어줘.
+워터마크는 반투명하게, 대각선으로 세 곳에 찍어줘.
+연습용 이미지는 "원본" 폴더에 있어.
 
-<summary>정답 보기</summary>
+[화면]
+브라우저에서 여는 웹앱으로 만들어줘.
+왼쪽에는 원본, 오른쪽에는 결과를 나란히 보여줘.
+나는 코드를 읽지 못하니, 설명은 화면에 보이는 것을 기준으로 해줘.
 
-<pre><code class="language-powershell">cd Desktop\research\2024</code></pre>
+[안전]
+- 원본 파일은 고치지 마. 결과는 "결과" 폴더에 새 파일로 저장해.
+- 지우지 말고 "지울 것" 폴더로 옮겨.
+- 새로 설치하는 것이 있으면 이름과 이유를 한 줄로 알려줘.
 
-</details>
-{:/nomarkdown}
+[자료의 길]
+이 자료는 내 PC 밖으로 나가면 안 돼.
+AI도 부르지 말고, 내 PC 안의 계산만으로 처리해줘.
 
----
-
-**Q4.** 방금 들어온 폴더에서 한 단계 위로 나가고 싶다.
-
-{::nomarkdown}
-<details>
-
-<summary>정답 보기</summary>
-
-<pre><code class="language-powershell">cd ..</code></pre>
-<p>두 단계 올라가려면 <code>cd ..\..</code></p>
-
-</details>
-{:/nomarkdown}
-
----
-
-**Q5.** 어디에 있든 홈 폴더(`C:\Users\사용자이름`)로 바로 가고 싶다.
-
-{::nomarkdown}
-<details>
-
-<summary>정답 보기</summary>
-
-<pre><code class="language-powershell">cd ~</code></pre>
-
-</details>
-{:/nomarkdown}
-
----
-
-**Q6.** `2024_Cosmetic_Stability_Test_Results`라는 폴더가 있다. 이 긴 이름을 전부 타이핑하지 않고 이동하려면?
-
-{::nomarkdown}
-<details>
-
-<summary>정답 보기</summary>
-
-<pre><code class="language-powershell">cd 2024[Tab]</code></pre>
-<p><code>2024</code>까지만 치고 Tab을 누르면 자동완성돼요. 여러 개가 있으면 Tab을 두 번 눌러서 후보 목록을 확인하세요.</p>
-
-</details>
-{:/nomarkdown}
-
----
-
-**Q7.** 현재 폴더에 파일이 많은데 `.csv` 파일만 보고 싶다.
-
-{::nomarkdown}
-<details>
-
-<summary>정답 보기</summary>
-
-<pre><code class="language-powershell">dir *.csv</code></pre>
-<p><code>*</code>는 "아무 문자나"를 의미해요. <code>*.csv</code>는 <code>.csv</code>로 끝나는 모든 파일이에요.</p>
-
-</details>
-{:/nomarkdown}
-
----
-
-**Q8.** `sample_A_week1.csv`, `sample_A_week4.csv`, `sample_B_week1.csv` 중 `sample_A`로 시작하는 파일만 `backup` 폴더로 복사하고 싶다.
-
-{::nomarkdown}
-<details>
-
-<summary>정답 보기</summary>
-
-<pre><code class="language-powershell">mkdir backup
-cp sample_A* backup\</code></pre>
-
-</details>
-{:/nomarkdown}
-
----
-
-## 🎯 미션 1 — 기초 탐색 + 백업
-
-**실습 폴더로 이동하세요:**
-
-```powershell
-cd C:\Developer\vibe-coding\tutorials\week02-cli\practice\01_backup\data
+[끝났다는 기준]
+"다 됐다"고 하기 전에 원본 폴더의 이미지로 직접 실행해보고, 넣은 장수와 나온 장수가 같은지 확인해줘.
+확인한 화면을 보여주고, 아직 못 해본 것이 있으면 솔직하게 적어줘.
 ```
 
-**초기 상태**
-```
-01_backup/data/
-├── sample_A_week1.csv
-├── sample_A_week4.csv
-├── sample_B_week1.csv
-├── sample_B_week4.csv
-└── report_draft.txt
-```
+**확인하기**
 
-**목표 상태**
-```
-01_backup/data/
-├── sample_A_week1.csv
-├── sample_A_week4.csv
-├── sample_B_week1.csv
-├── sample_B_week4.csv
-├── report_draft.txt
-└── backup_0225/
-    ├── sample_A_week1_backup.csv
-    ├── sample_A_week4_backup.csv
-    ├── sample_B_week1_backup.csv
-    └── sample_B_week4_backup.csv
+- [ ] 브라우저에 앱이 떴다
+- [ ] 넣은 이미지 수와 나온 이미지 수가 10장으로 같다
+- [ ] `원본` 폴더의 이미지는 그대로다 (탐색기로 직접 열어봅니다)
+- [ ] 결과는 `결과` 폴더에 따로 있다
+
+> 세 번째 칸이 오늘의 핵심입니다. "고치지 마"라고 말했어도 **직접 열어봐야** 확인한 것입니다.
+
+### Step 2. 가리키며 고치기
+
+앱이 마음에 들지 않는 곳을 하나 골라 말합니다. 기술 용어는 필요 없습니다. **어디가, 어떻게 보이면 좋겠는지**만 말하면 됩니다.
+
+```text
+글자가 밝은 사진에서는 잘 안 보여. 투명도를 조절하는 막대를 왼쪽에 넣어줘.
+바꾸면 오른쪽 미리보기에 바로 보이게 해줘.
 ```
 
-> 오늘 분석 작업 전 원본 파일을 백업해두려 합니다.  
-> `backup_0225` 폴더를 만들고 csv 파일만 골라서 복사한 뒤, 파일 이름에 `_backup`을 붙여두세요.  
-> `report_draft.txt`는 백업 대상이 아닙니다.
-
----
-
-**Step 1.** 현재 폴더에 어떤 파일이 있는지 확인하세요.
-
-**Step 2.** `backup_0225` 폴더를 만드세요.
-
-**Step 3.** csv 파일 4개를 한 번에 `backup_0225` 폴더로 복사하세요.  
-힌트: `*`
-
-**Step 4.** `backup_0225` 폴더로 이동해서 파일이 잘 복사됐는지 확인하세요.
-
-**Step 5.** 파일 4개의 이름을 각각 `_backup`이 붙은 이름으로 바꾸세요.
-
-**Step 6.** 다시 `data` 폴더로 돌아와 원본 파일이 그대로인지 확인하세요.
-
----
-
-## 🎯 미션 2 — 뒤섞인 파일 정리
-
-**실습 폴더로 이동하세요:**
-
-```powershell
-cd C:\Developer\vibe-coding\tutorials\week02-cli\practice\02_organize\data
+```text
+워터마크 문구를 내가 직접 쓸 수 있게 해줘. 비워두면 "Confidential"로 해줘.
 ```
 
-**초기 상태**
-```
-02_organize/data/
-├── sample_A_week1.csv
-├── sample_A_week2.csv
-├── sample_A_week3.csv
-├── sample_A_week4.csv
-├── sample_B_week1.csv
-├── sample_B_week2.csv
-├── sample_B_week3.csv
-├── sample_B_week4.csv
-├── sample_C_week1.csv
-├── sample_C_week2.csv
-├── sample_C_week3.csv
-└── sample_C_week4.csv
+### Step 3. 문제가 생기면
+
+빨간 글씨가 뜨거나 화면이 이상하면 이렇게 말합니다.
+
+```text
+방금 [누른 것]을 눌렀더니 [보인 것]이 나왔어. 나는 [기대한 것]을 원했어.
+원인을 먼저 쉬운 말로 설명하고, 고친 다음 직접 다시 실행해서 확인해줘.
 ```
 
-**목표 상태**
-```
-02_organize/data/
-├── sample_A/
-│   ├── sample_A_week1.csv
-│   ├── sample_A_week2.csv
-│   ├── sample_A_week3.csv
-│   └── sample_A_week4.csv
-├── sample_B/
-│   └── ...
-└── sample_C/
-    └── ...
-```
+같은 문제가 세 번 반복되면 계속 밀어붙이지 마세요.
 
-> 동료 연구원이 데이터를 한 폴더에 전부 받아뒀습니다.  
-> sample A, B, C가 전부 섞여 있어 제출 전에 샘플별로 정리해달라는 요청을 받았습니다.  
-> 각 샘플별 폴더를 만들고 파일을 분류하세요.
-
----
-
-**Step 1.** 현재 폴더에 파일이 몇 개인지 확인하세요.
-
-**Step 2.** `sample_A`, `sample_B`, `sample_C` 폴더를 만드세요.
-
-**Step 3.** `sample_A`로 시작하는 파일을 `sample_A` 폴더로 한 번에 이동하세요.  
-힌트: `*`
-
-**Step 4.** 같은 방법으로 B, C도 정리하세요.
-
-**Step 5.** 각 폴더 안에 파일이 4개씩 들어있는지 확인하세요.
-
----
-
-## 🎯 미션 3 — 파일 병합과 스크립트 자동화
-
-**실습 폴더로 이동하세요:**
-
-```powershell
-cd C:\Developer\vibe-coding\tutorials\week02-cli\practice\03_script\data
-```
-
-**초기 상태**
-```
-03_script/data/
-├── sample_A_week1.csv ~ sample_A_week4.csv
-├── sample_B_week1.csv ~ sample_B_week4.csv
-└── sample_C_week1.csv ~ sample_C_week4.csv
+```text
+같은 문제가 반복되고 있어. 지금까지 한 시도를 정리하고, 다른 방법을 두 가지 제안해줘. 아직 고치지는 마.
 ```
 
 ---
 
-### 파트 A — 직접 이어붙이기
+## 3. 바탕화면 바로가기
 
-> sample_A의 week1~week4 데이터를 하나의 파일로 합쳐야 합니다.  
-> `>>` 를 사용해서 `sample_A_merged.csv`를 만드세요.
+[지시문 조각 6번](https://arimons.github.io/vibe-coding/prompt-snippets/#s6)을 붙여넣습니다. 다 되면 **반드시 직접** 해봅니다.
 
-**Step 1.** `sample_A_week1.csv` 내용을 `sample_A_merged.csv`로 복사하세요.  
-힌트: `>`
+1. 앱을 끕니다.
+2. AI 작업 앱도 닫습니다.
+3. 바탕화면 아이콘을 더블클릭합니다.
+4. 브라우저에 앱이 다시 뜨면 성공입니다.
 
-**Step 2.** week2, week3, week4를 순서대로 `sample_A_merged.csv` 뒤에 이어붙이세요.  
-힌트: `>>`
+주소창의 `localhost:8501` 같은 글자가 궁금하면 [앱은 어떻게 돌아가나](https://arimons.github.io/vibe-coding/frontend-backend/)를 읽어보세요. 식당 이야기로 풀어두었습니다.
 
-**Step 3.** 결과를 확인하세요.
-
-```powershell
-cat sample_A_merged.csv
-```
-
-> 헤더(`sample_id,week,...`)가 파일 중간에 반복해서 나타나는 것을 확인할 수 있습니다.  
-> 수작업으로 이 문제를 해결하려면 각 파일마다 첫 줄을 따로 처리해야 합니다.  
-> sample이 3개, 주차가 4개 — 총 12번 반복에 헤더 처리까지.  
-> 이걸 깔끔하게 해결하는 게 파트 B입니다.
+> 회사 PC에서는 보안 프로그램이 바로가기 실행을 막을 수 있습니다. 피해 가려 하지 말고, 막힌 화면을 강사에게 보여주세요.
 
 ---
 
-### 파트 B — LLM에게 스크립트 요청하기
+## 과제
 
-> Claude나 ChatGPT에 아래 내용을 그대로 붙여넣고 스크립트를 받아보세요.
+1. 워터마크 앱을 **AI 작업 앱 없이** 바로가기로 켜서 한 번 써봅니다.
+2. [안전한 실험](https://arimons.github.io/vibe-coding/safety-cases/) 두 가지 중 하나를 해봅니다.
+3. 이번 주에 **두 번 이상 반복한 일** 세 가지를 적어옵니다. 9주차 개인 프로젝트의 씨앗이 됩니다.
 
-```
-PowerShell 스크립트를 짜줘.
-
-현재 폴더 안에 sample_A_week1.csv 부터 sample_C_week4.csv 형식의 파일이 12개 있어.
-각 샘플(A, B, C)별로 week1~week4를 순서대로 이어붙여서
-sample_A_merged.csv, sample_B_merged.csv, sample_C_merged.csv 를 만들어줘.
-헤더(첫 번째 줄)는 첫 파일 것만 남기고 나머지 파일의 헤더는 제거해줘.
-```
-
-**Step 1.** 받은 스크립트를 `merge.ps1` 파일로 저장하세요.
-
-**Step 2.** 스크립트를 실행하세요.
-
-```powershell
-.\merge.ps1
-```
-
-**Step 3.** 결과를 확인하세요.
-
-```powershell
-cat sample_B_merged.csv
-```
-
-**목표 상태**
-```
-03_script/data/
-├── sample_A_week1.csv ~ sample_C_week4.csv  ← 원본 유지
-├── sample_A_merged.csv   ← 헤더 1개, week1~4 데이터
-├── sample_B_merged.csv
-├── sample_C_merged.csv
-└── merge.ps1
-```
-
----
-
-## 🎯 미션 4 — 로그 파일 탐색과 필터링
-
-**실습 폴더로 이동하세요:**
-
-```powershell
-cd C:\Developer\vibe-coding\tutorials\week02-cli\practice\04_log_analysis
-```
-
-**초기 상태**
-```
-04_log_analysis/
-├── server_log_01.log
-├── server_log_02.log
-├── ...
-└── server_log_20.log
-```
-
-> 서버 로그 파일이 20개 쌓여 있습니다.  
-> 운영팀에서 "지난 며칠간 WARN, ERROR 로그가 몇 건인지, 어떤 메시지가 가장 많이 나왔는지" 를 정리해달라는 요청을 받았습니다.  
-> 파일을 하나씩 열어서 눈으로 세는 대신, CLI로 한 번에 처리해보세요.
-
----
-
-**Step 1.** 파일이 몇 개인지 확인하세요.
-
-{::nomarkdown}
-<details>
-
-<summary>힌트</summary>
-
-<pre><code class="language-powershell">dir *.log</code></pre>
-
-</details>
-{:/nomarkdown}
-
-**Step 2.** `server_log_01.log` 파일 내용을 확인하세요. 어떤 형식인지 파악하세요.
-
-{::nomarkdown}
-<details>
-
-<summary>힌트</summary>
-
-<pre><code class="language-powershell">cat server_log_01.log</code></pre>
-
-</details>
-{:/nomarkdown}
-
-**Step 3.** 모든 로그 파일에서 `WARN`이 포함된 줄만 골라내세요.
-
-{::nomarkdown}
-<details>
-
-<summary>힌트</summary>
-
-<pre><code class="language-powershell">Select-String -Path *.log -Pattern "WARN"</code></pre>
-<p>Mac/Linux라면: <code>grep "WARN" *.log</code></p>
-
-</details>
-{:/nomarkdown}
-
-**Step 4.** WARN 로그만 골라내서 `warn_summary.txt` 파일로 저장하세요.
-
-{::nomarkdown}
-<details>
-
-<summary>힌트</summary>
-
-<pre><code class="language-powershell">Select-String -Path *.log -Pattern "WARN" > warn_summary.txt
-cat warn_summary.txt</code></pre>
-
-</details>
-{:/nomarkdown}
-
-**Step 5.** WARN 로그가 총 몇 줄인지 세어보세요.
-
-{::nomarkdown}
-<details>
-
-<summary>힌트</summary>
-
-<pre><code class="language-powershell">Select-String -Path *.log -Pattern "WARN" | Measure-Object -Line</code></pre>
-
-</details>
-{:/nomarkdown}
-
-**Step 6.** AI에게 스크립트를 요청해서 레벨별(INFO / WARN / DEBUG) 건수를 한 번에 집계해보세요.
-
-```
-PowerShell 스크립트를 짜줘.
-
-현재 폴더에 server_log_01.log ~ server_log_20.log 파일이 있어.
-각 파일을 읽어서 로그 레벨(INFO, WARN, DEBUG)별 총 건수를 집계하고
-결과를 log_summary.txt로 저장해줘.
-```
-
-**목표 상태**
-```
-04_log_analysis/
-├── server_log_01.log ~ server_log_20.log  ← 원본 유지
-├── warn_summary.txt   ← WARN 로그만 모은 파일
-└── log_summary.txt    ← 레벨별 집계 결과
-```
-
----
-
-## 🎯 미션 5 — 이미지 워터마크 일괄 처리
-
-**실습 폴더로 이동하세요:**
-
-```powershell
-cd C:\Developer\vibe-coding\tutorials\week02-cli\practice\05_image_processing
-```
-
-**초기 상태**
-```
-05_image_processing/
-├── test_image_1.jpg ~ test_image_10.jpg  ← 원본 이미지 10개
-├── apply_watermark.py                    ← 워터마크 스크립트
-└── apply_batch.sh                        ← 배치 실행 스크립트
-```
-
-> 보고서에 쓸 이미지 10개에 "Confidential" 워터마크를 찍어야 합니다.  
-> 포토샵으로 하나씩 열어서 처리하는 대신, 스크립트로 한 번에 처리해보세요.
-
----
-
-**Step 1.** 폴더 안의 파일 목록을 확인하세요.
-
-{::nomarkdown}
-<details>
-
-<summary>힌트</summary>
-
-<pre><code class="language-powershell">dir</code></pre>
-
-</details>
-{:/nomarkdown}
-
-**Step 2.** 가상환경을 만들고 활성화한 뒤, 필요한 패키지를 설치하세요.
-
-{::nomarkdown}
-<details>
-
-<summary>힌트</summary>
-
-<pre><code class="language-powershell"># 가상환경 생성
-python -m venv .venv
-
-# 가상환경 활성화
-.venv\Scripts\activate
-
-# 패키지 설치
-pip install -r requirements.txt</code></pre>
-<p>프롬프트 앞에 <code>(.venv)</code>가 붙으면 활성화 성공입니다.</p>
-<p>Mac / Linux라면:</p>
-<pre><code class="language-bash">python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt</code></pre>
-
-</details>
-{:/nomarkdown}
-
-**Step 3.** 이미지 1개에만 먼저 워터마크를 적용해보세요.
-
-{::nomarkdown}
-<details>
-
-<summary>힌트</summary>
-
-<pre><code class="language-powershell">python apply_watermark.py test_image_1.jpg</code></pre>
-<p>성공하면 <code>watermarked_test_image_1.jpg</code> 파일이 생깁니다.</p>
-
-</details>
-{:/nomarkdown}
-
-**Step 4.** `watermarked_test_image_1.jpg`가 생성됐는지 확인하고, 탐색기에서 열어서 워터마크가 찍혔는지 확인하세요.
-
-{::nomarkdown}
-<details>
-
-<summary>힌트</summary>
-
-<pre><code class="language-powershell">dir watermarked_*
-# 탐색기로 열기
-ii watermarked_test_image_1.jpg</code></pre>
-
-</details>
-{:/nomarkdown}
-
-**Step 5.** 나머지 9개를 포함해 전체 이미지를 한 번에 처리하세요.
-
-{::nomarkdown}
-<details>
-
-<summary>힌트</summary>
-
-<p><strong>방법 1 — Python으로 직접 실행 (Windows / Mac 공통)</strong></p>
-<pre><code class="language-powershell">python apply_watermark.py all</code></pre>
-
-<p><strong>방법 2 — 배치 스크립트 실행</strong></p>
-<pre><code class="language-powershell"># Windows
-.\apply_batch.ps1</code></pre>
-<pre><code class="language-bash"># Mac / Linux
-bash apply_batch.sh</code></pre>
-
-> ⚠️ <code>python apply_batch.ps1</code> 또는 <code>python apply_batch.sh</code> 처럼
-> 배치 스크립트를 python으로 실행하면 SyntaxError가 납니다.
-> 배치 스크립트는 반드시 위의 방법으로 실행하세요.
-
-</details>
-{:/nomarkdown}
-
-**Step 6.** 워터마크가 찍힌 파일이 10개 생성됐는지 확인하세요.
-
-{::nomarkdown}
-<details>
-
-<summary>힌트</summary>
-
-<pre><code class="language-powershell">dir watermarked_*</code></pre>
-<p>10개가 보이면 성공입니다.</p>
-
-</details>
-{:/nomarkdown}
-
-**목표 상태**
-```
-05_image_processing/
-├── test_image_1.jpg ~ test_image_10.jpg         ← 원본 유지
-├── watermarked_test_image_1.jpg ~ _10.jpg       ← 워터마크 결과물
-├── apply_watermark.py
-└── apply_batch.sh
-```
-
-> 💡 **CLI vs 포토샵**  
-> 이미지 100개라면? 명령어 한 줄이면 됩니다.  
-> 이게 CLI의 진짜 힘이에요.
-
----
-
-## 🔗 다음 단계
-
-미션 5의 워터마크 처리를 **브라우저에서 드래그앤드롭으로** 할 수 있다면 어떨까요?  
-Week 3에서 이 스크립트를 Streamlit GUI로 감싸는 실습을 합니다.  
-→ [Week 3 실습](https://arimons.github.io/vibe-coding/week03-gui/)
+→ 다음: [Week 3 실습 - 검산할 수 있는 화면](https://arimons.github.io/vibe-coding/week03-gui/)

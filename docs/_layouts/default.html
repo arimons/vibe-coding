@@ -48,12 +48,18 @@
     </ul>
 
     <ul style="margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border);">
+      <li style="font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-sub); padding: 0 0.75rem; margin-bottom:0.5rem;">매주 곁에 두기</li>
+      <li><a href="{{ '/prompt-snippets/' | relative_url }}"{% if page.url contains 'prompt-snippets' %} class="active"{% endif %}>지시문 조각 모음</a></li>
+      <li><a href="{{ '/data-routes/' | relative_url }}"{% if page.url contains 'data-routes' %} class="active"{% endif %}>자료의 세 갈래 길</a></li>
+      <li><a href="{{ '/safety-cases/' | relative_url }}"{% if page.url contains 'safety-cases' %} class="active"{% endif %}>편안함의 대가</a></li>
+    </ul>
+
+    <ul style="margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border);">
       <li style="font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-sub); padding: 0 0.75rem; margin-bottom:0.5rem;">기초 가이드</li>
       <li><a href="{{ '/glossary/' | relative_url }}"{% if page.url contains 'glossary' %} class="active"{% endif %}>용어 사전</a></li>
       <li><a href="{{ '/git-guide/' | relative_url }}"{% if page.url contains 'git-guide' %} class="active"{% endif %}>Git 가이드</a></li>
-      <li><a href="{{ '/cli-guide/' | relative_url }}"{% if page.url contains 'cli-guide' %} class="active"{% endif %}>CLI 기초</a></li>
       <li><a href="{{ '/markdown-guide/' | relative_url }}"{% if page.url contains 'markdown-guide' %} class="active"{% endif %}>Markdown 기초</a></li>
-      <li><a href="{{ '/frontend-backend/' | relative_url }}"{% if page.url contains 'frontend-backend' %} class="active"{% endif %}>프론트/백엔드 개념</a></li>
+      <li><a href="{{ '/frontend-backend/' | relative_url }}"{% if page.url contains 'frontend-backend' %} class="active"{% endif %}>앱은 어떻게 돌아가나</a></li>
       <li><a href="{{ '/streamlit/' | relative_url }}"{% if page.url contains 'streamlit' %} class="active"{% endif %}>Streamlit 가이드</a></li>
       <li><a href="{{ '/antigravity-guide/' | relative_url }}"{% if page.url contains 'antigravity-guide' %} class="active"{% endif %}>Antigravity 가이드</a></li>
       <li><a href="{{ '/antigravity-advanced/' | relative_url }}"{% if page.url contains 'antigravity-advanced' %} class="active"{% endif %}>Antigravity 심화</a></li>
@@ -63,7 +69,6 @@
       <li style="font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-sub); padding: 0 0.75rem; margin-bottom:0.5rem;">주차별 실습</li>
       <li><a href="{{ '/week02-practice/' | relative_url }}"{% if page.url contains 'week02' %} class="active"{% endif %}>Week 2 실습</a></li>
       <li><a href="{{ '/week03-gui/' | relative_url }}"{% if page.url contains 'week03-gui' %} class="active"{% endif %}>Week 3 실습</a></li>
-      <li><a href="{{ '/week03.5/' | relative_url }}"{% if page.url contains 'week03.5' %} class="active"{% endif %}>Week 03.5 터미널</a></li>
       <li><a href="{{ '/week04-pandas/' | relative_url }}"{% if page.url contains 'week04' %} class="active"{% endif %}>Week 4 데이터 변환</a></li>
       <li><a href="{{ '/week05-llm-pipeline/' | relative_url }}"{% if page.url contains 'week05' %} class="active"{% endif %}>Week 5 PDF 문서 처리</a></li>
       <li><a href="{{ '/week06-structured-output/' | relative_url }}"{% if page.url contains 'week06' %} class="active"{% endif %}>Week 6 Structured Output</a></li>

@@ -24,46 +24,25 @@ vibe-coding/
 │   ├── antigravity-guide.md       # Antigravity 사용 가이드
 │   ├── antigravity-advanced.md    # Antigravity 심화
 │   │
+│   ├── [매주 곁에 두기]
+│   ├── prompt-snippets.md         # 지시문 조각 모음
+│   ├── data-routes.md             # 자료의 세 갈래 길
+│   ├── safety-cases.md            # 편안함의 대가 (사고 사례, 안전한 실험)
+│   │
 │   ├── [기초 가이드]
 │   ├── glossary.md                # 용어 사전
 │   ├── git-guide.md               # Git 초보자 가이드
-│   ├── cli-guide.md               # CLI 기초 가이드
 │   ├── markdown-guide.md          # Markdown 기초 가이드
-│   ├── frontend-backend.md        # 프론트엔드 & 백엔드 기초 개념
+│   ├── frontend-backend.md        # 앱은 어떻게 돌아가나 (식당 비유)
+│   ├── streamlit.md               # Streamlit 레퍼런스
 │   │
-│   └── [주차별 실습 가이드]
-│       ├── week02-practice.md     # Week 2: CLI 실습
-│       ├── week03-gui.md          # Week 3: Streamlit GUI 실습
-│       ├── week03.5.md            # Week 03.5: 터미널 기초 보충 세션
-│       └── streamlit.md           # Streamlit 레퍼런스
+│   └── [주차별 실습]              # week02 - week10
 │
-├── tutorials/                     # 주차별 실습 파일
-│   ├── week02-cli/
-│   │   └── practice/              # Week 2 CLI 실습 파일
-│   │
-│   ├── week03-gui/
-│   │   └── data/                  # Week 3 실습용 샘플 CSV 데이터
-│   │
-│   └── week03.5/                  # Week 03.5 터미널 기초 드릴
-│       ├── drill01_navigation/    # ls, cd, pwd 탐색 훈련
-│       │   └── chapter1/deeper/secret.py
-│       ├── drill02_plain_run/     # python 파일명.py 직접 실행
-│       │   ├── hello.py
-│       │   ├── calculator.py
-│       │   └── quiz.py
-│       ├── drill03_module/        # 실행 위치 & import 에러 체험
-│       │   ├── main.py
-│       │   ├── utils/helper.py
-│       │   └── data/sample.txt
-│       ├── drill04_venv/          # 가상환경 생성/활성화/비활성화
-│       │   ├── requirements.txt   # rich
-│       │   └── app.py
-│       └── drill05_streamlit/     # venv + streamlit run 종합 실전
-│           ├── requirements.txt   # streamlit
-│           ├── app.py
-│           └── pages/
-│               ├── 01_chart.py
-│               └── 02_form.py
+├── tutorials/                     # 주차별 실습 파일 (모두 연습용 합성 자료)
+│   ├── week02-cli/practice/       # 2주차는 05_image_processing의 이미지만 사용
+│   ├── week03-gui/data/           # 3주차 안정도 CSV 4개
+│   ├── week03.5/                  # 예전 터미널 보충 수업 파일 (지금은 쓰지 않음)
+│   └── week04-pandas/ ...         # 4주차부터 주차별 폴더
 │
 └── antigravity-config/            # Antigravity IDE Rules & Skills 설정
 ```
@@ -77,7 +56,7 @@ vibe-coding/
 - **설정**: Settings → Pages → Branch: `main` / `/docs` → Save
 - **테마**: 커스텀 레이아웃 (Light Theme Blue) — `docs/_layouts/default.html`
 
-push 후 1~2분이면 자동 빌드됩니다.
+push 후 1-2분이면 자동 빌드됩니다.
 
 ---
 
@@ -85,13 +64,13 @@ push 후 1~2분이면 자동 빌드됩니다.
 
 | 주차 | 주제 |
 |------|------|
-| Week 1 | 쇼케이스 — AI로 무엇이 가능한가 |
-| Week 2 | 개발 환경 이해 + CLI 기초 |
-| Week 3 | Streamlit GUI — CLI에서 브라우저로 |
-| **Week 03.5** | **터미널 기초 보충 세션 (드릴 01~05)** |
-| Week 4 | Excel 처리 (pandas) |
-| Week 5 | PDF 처리 + LLM API 입문 |
-| Week 6 | 크롤링 |
-| Week 7 | LLM API 심화 |
-| Week 8 | 프로젝트 기획 + 기술스택 이해 |
-| Week 9–12 | 개인 프로젝트 |
+| Week 1 | 시연: AI로 무엇이 가능한가 |
+| Week 2 | 첫 웹앱과 안전 원칙 |
+| Week 3 | 검산할 수 있는 화면 |
+| Week 4 | 데이터 변환·분석 (Excel) |
+| Week 5 | PDF 문서 처리 + LLM API 입문 |
+| Week 6 | 문서에서 표로 뽑기 (Structured Output) |
+| Week 7 | 웹에서 자료 모으기 |
+| Week 8 | 오래 쓰는 도구로 (교재 준비 중) |
+| Week 9 | 개인 프로젝트 기획 |
+| Week 10-12 | 직접 실습: 만들기, 맞추기, 발표 |

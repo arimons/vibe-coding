@@ -56,8 +56,8 @@ st.plotly_chart(fig)
 ### 4. 동료와 공유가 쉬움
 
 완성된 앱을 동료에게 전달하는 방법:
-- CLI 스크립트: 파이썬 환경 설치, 터미널 사용법 설명 필요
-- Streamlit 앱: `streamlit run app.py` 한 줄, 또는 URL 하나
+- 폴더 하나로 묶어 전하고, 동료는 자기 PC에서 바탕화면 바로가기로 켭니다.
+- 내 화면의 `localhost` 주소를 보내는 것으로는 열리지 않습니다. 이유는 [앱은 어떻게 돌아가나](https://arimons.github.io/vibe-coding/frontend-backend/)에 있습니다.
 
 ---
 
@@ -75,24 +75,6 @@ st.plotly_chart(fig)
 
 ---
 
-## CLI와 비교하면
-
-Week 2에서 CLI로 만든 워터마크 스크립트를 기억하시나요?
-
-| | CLI 방식 | Streamlit 방식 |
-|---|---|---|
-| 실행 방법 | 터미널 명령어 | 브라우저 버튼 |
-| 결과 확인 | 터미널 텍스트 | 화면에 이미지/표로 표시 |
-| 동료 공유 | 스크립트 파일 전달 + 설명 | URL 하나 |
-| 파라미터 변경 | 코드 수정 또는 인자 변경 | 입력창에 타이핑 |
-| 대량 자동화 (1000개+) | ✅ 유리 | ❌ 불리 |
-| 비개발자 사용 | ❌ 어려움 | ✅ 쉬움 |
-
-**CLI가 더 나은 경우**: 스케줄러로 자동 실행, 대량 배치 처리  
-**Streamlit이 더 나은 경우**: 동료와 협업, 결과를 바로 보고 싶을 때
-
----
-
 ## 실행 한 줄
 
 ```powershell
@@ -106,4 +88,4 @@ streamlit run app.py
 
 ## 다음 단계
 
-→ [Week 3 실습 — Streamlit으로 앱 만들기](week03-gui)
+→ [Week 3 실습 — 검산할 수 있는 화면](https://arimons.github.io/vibe-coding/week03-gui/)
