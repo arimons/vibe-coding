@@ -35,46 +35,55 @@
 
     <div id="nav-links" class="nav-links">
     <ul class="nav-group">
-      <li><a href="{{ '/' | relative_url }}"{% if page.url == '/' %} class="active"{% endif %}>커리큘럼 홈</a></li>
+      <li><a href="{{ '/' | relative_url }}"{% if page.url == '/' %} class="active"{% endif %}>12주 한눈에 보기</a></li>
     </ul>
 
     <ul class="nav-group">
-      <li class="nav-label">환경 설정</li>
-      <li><a href="{{ '/ai-tools/' | relative_url }}"{% if page.url contains 'ai-tools' %} class="active"{% endif %}>AI 작업 앱 시작하기</a></li>
+      <li class="nav-label">배우고 따라 하기</li>
+      <li><a href="{{ '/week01-demo/' | relative_url }}"{% if page.url contains '/week01-demo/' %} class="active"{% endif %}>1주차 시연과 앱 준비</a></li>
+      <li><a href="{{ '/week02-practice/' | relative_url }}"{% if page.url contains '/week02-practice/' %} class="active"{% endif %}>2주차 시키는 법, 조심할 것</a></li>
+      <li><a href="{{ '/week03-gui/' | relative_url }}"{% if page.url contains '/week03-gui/' %} class="active"{% endif %}>3주차 그래프 확인하기</a></li>
+      <li><a href="{{ '/week04-pandas/' | relative_url }}"{% if page.url contains '/week04-pandas/' %} class="active"{% endif %}>4주차 엑셀 합치기</a></li>
+      <li><a href="{{ '/week05-llm-pipeline/' | relative_url }}"{% if page.url contains '/week05-llm-pipeline/' %} class="active"{% endif %}>5주차 PDF와 논문 정리</a></li>
+      <li><a href="{{ '/week06-structured-output/' | relative_url }}"{% if page.url contains '/week06-structured-output/' %} class="active"{% endif %}>6주차 문서에서 표 뽑기</a></li>
+      <li><a href="{{ '/week07_web_scraping/' | relative_url }}"{% if page.url contains '/week07_web_scraping/' %} class="active"{% endif %}>7주차 웹에서 모으기</a></li>
+      <li><a href="{{ '/week08-share/' | relative_url }}"{% if page.url contains '/week08-share/' %} class="active"{% endif %}>8주차 계속 쓰고 나누기</a></li>
     </ul>
 
     <ul class="nav-group">
-      <li class="nav-label">자주 보는 문서</li>
-      <li><a href="{{ '/skill-or-program/' | relative_url }}"{% if page.url contains 'skill-or-program' %} class="active"{% endif %}>스킬과 프로그램 고르기</a></li>
-      <li><a href="{{ '/prompt-snippets/' | relative_url }}"{% if page.url contains 'prompt-snippets' %} class="active"{% endif %}>프롬프트 스니펫</a></li>
-      <li><a href="{{ '/data-routes/' | relative_url }}"{% if page.url contains 'data-routes' %} class="active"{% endif %}>회사 자료와 AI</a></li>
-      <li><a href="{{ '/safety-cases/' | relative_url }}"{% if page.url contains 'safety-cases' %} class="active"{% endif %}>사고 난 사례</a></li>
+      <li class="nav-label">내 것 만들기</li>
+      <li><a href="{{ '/week09-project-spec/' | relative_url }}"{% if page.url contains '/week09-project-spec/' %} class="active"{% endif %}>9주차 무엇을 만들지</a></li>
+      <li><a href="{{ '/week10-project-start/' | relative_url }}"{% if page.url contains '/week10-project-start/' %} class="active"{% endif %}>10주차 한 건 되게 하기</a></li>
+      <li><a href="{{ '/week11-improve/' | relative_url }}"{% if page.url contains '/week11-improve/' %} class="active"{% endif %}>11주차 여러 건 맞춰보기</a></li>
+      <li><a href="{{ '/week12-present/' | relative_url }}"{% if page.url contains '/week12-present/' %} class="active"{% endif %}>12주차 보여주기</a></li>
     </ul>
 
-    <ul class="nav-group">
-      <li class="nav-label">기초 가이드</li>
-      <li><a href="{{ '/glossary/' | relative_url }}"{% if page.url contains 'glossary' %} class="active"{% endif %}>용어 사전</a></li>
-      <li><a href="{{ '/git-guide/' | relative_url }}"{% if page.url contains 'git-guide' %} class="active"{% endif %}>Git 가이드</a></li>
-      <li><a href="{{ '/markdown-guide/' | relative_url }}"{% if page.url contains 'markdown-guide' %} class="active"{% endif %}>Markdown 기초</a></li>
-      <li><a href="{{ '/frontend-backend/' | relative_url }}"{% if page.url contains 'frontend-backend' %} class="active"{% endif %}>앱은 어떻게 돌아가나</a></li>
-      <li><a href="{{ '/streamlit/' | relative_url }}"{% if page.url contains 'streamlit' %} class="active"{% endif %}>Streamlit 가이드</a></li>
-    </ul>
+    <details class="nav-more"{% if page.url contains '/prompt-snippets/' or page.url contains '/ai-tools/' or page.url contains '/skill-or-program/' or page.url contains '/data-routes/' or page.url contains '/safety-cases/' or page.url contains '/frontend-backend/' or page.url contains '/glossary/' %} open{% endif %}>
+      <summary>필요할 때 찾아보기</summary>
+      <ul class="nav-group">
+      <li><a href="{{ '/prompt-snippets/' | relative_url }}"{% if page.url contains '/prompt-snippets/' %} class="active"{% endif %}>프롬프트 스니펫</a></li>
+      <li><a href="{{ '/ai-tools/' | relative_url }}"{% if page.url contains '/ai-tools/' %} class="active"{% endif %}>AI 작업 앱 시작하기</a></li>
+      <li><a href="{{ '/skill-or-program/' | relative_url }}"{% if page.url contains '/skill-or-program/' %} class="active"{% endif %}>스킬과 프로그램 고르기</a></li>
+      <li><a href="{{ '/data-routes/' | relative_url }}"{% if page.url contains '/data-routes/' %} class="active"{% endif %}>회사 자료와 AI</a></li>
+      <li><a href="{{ '/safety-cases/' | relative_url }}"{% if page.url contains '/safety-cases/' %} class="active"{% endif %}>사고 난 사례</a></li>
+      <li><a href="{{ '/frontend-backend/' | relative_url }}"{% if page.url contains '/frontend-backend/' %} class="active"{% endif %}>앱은 어떻게 돌아가나</a></li>
+      <li><a href="{{ '/glossary/' | relative_url }}"{% if page.url contains '/glossary/' %} class="active"{% endif %}>용어 사전</a></li>
+      </ul>
+    </details>
 
-    <ul class="nav-group">
-      <li class="nav-label">주차별 실습</li>
-      <li><a href="{{ '/week02-practice/' | relative_url }}"{% if page.url contains 'week02' %} class="active"{% endif %}>Week 2 실습</a></li>
-      <li><a href="{{ '/week03-gui/' | relative_url }}"{% if page.url contains 'week03-gui' %} class="active"{% endif %}>Week 3 실습</a></li>
-      <li><a href="{{ '/week04-pandas/' | relative_url }}"{% if page.url contains 'week04' %} class="active"{% endif %}>Week 4 데이터 변환</a></li>
-      <li><a href="{{ '/week05-llm-pipeline/' | relative_url }}"{% if page.url contains 'week05' %} class="active"{% endif %}>Week 5 PDF 문서 처리</a></li>
-      <li><a href="{{ '/week06-structured-output/' | relative_url }}"{% if page.url contains 'week06' %} class="active"{% endif %}>Week 6 Structured Output</a></li>
-      <li><a href="{{ '/week07_web_scraping/' | relative_url }}"{% if page.url contains 'week07' %} class="active"{% endif %}>Week 7 웹 스크래핑</a></li>
-    </ul>
-
-    <ul class="nav-group">
-      <li class="nav-label">개인 프로젝트</li>
-      <li><a href="{{ '/week09-project-spec/' | relative_url }}"{% if page.url contains 'week09' %} class="active"{% endif %}>Week 9 사양설계서</a></li>
-      <li><a href="{{ '/week10-project-start/' | relative_url }}"{% if page.url contains 'week10' %} class="active"{% endif %}>Week 10 프로젝트 시작</a></li>
-    </ul>
+    <details class="nav-more"{% if page.url contains '/git-guide/' or page.url contains '/markdown-guide/' or page.url contains '/streamlit/' or page.url contains '/week04-detail/' or page.url contains '/week05-detail/' or page.url contains '/week06-detail/' or page.url contains '/week07-detail/' or page.url contains '/week10-detail/' %} open{% endif %}>
+      <summary>더 깊이 보기</summary>
+      <ul class="nav-group">
+      <li><a href="{{ '/git-guide/' | relative_url }}"{% if page.url contains '/git-guide/' %} class="active"{% endif %}>Git</a></li>
+      <li><a href="{{ '/markdown-guide/' | relative_url }}"{% if page.url contains '/markdown-guide/' %} class="active"{% endif %}>Markdown</a></li>
+      <li><a href="{{ '/streamlit/' | relative_url }}"{% if page.url contains '/streamlit/' %} class="active"{% endif %}>Streamlit</a></li>
+      <li><a href="{{ '/week04-detail/' | relative_url }}"{% if page.url contains '/week04-detail/' %} class="active"{% endif %}>4주차 자세한 설명</a></li>
+      <li><a href="{{ '/week05-detail/' | relative_url }}"{% if page.url contains '/week05-detail/' %} class="active"{% endif %}>5주차 자세한 설명</a></li>
+      <li><a href="{{ '/week06-detail/' | relative_url }}"{% if page.url contains '/week06-detail/' %} class="active"{% endif %}>6주차 자세한 설명</a></li>
+      <li><a href="{{ '/week07-detail/' | relative_url }}"{% if page.url contains '/week07-detail/' %} class="active"{% endif %}>7주차 자세한 설명</a></li>
+      <li><a href="{{ '/week10-detail/' | relative_url }}"{% if page.url contains '/week10-detail/' %} class="active"{% endif %}>10주차 자세한 설명</a></li>
+      </ul>
+    </details>
     </div>
   </nav>
 

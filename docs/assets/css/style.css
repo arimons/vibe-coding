@@ -89,6 +89,11 @@ a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness:
 }
 .nav-group a:hover { color: var(--accent); background: var(--surface-2); }
 .nav-group a.active { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.nav-more { margin: 24px 0 0; }
+.nav-more + .nav-more { margin-top: 8px; }
+.nav-more .nav-group { margin: 0; }
+.nav-more summary { padding: 6px 12px; border-radius: 6px; font-family: var(--font-mono); font-size: 12px; line-height: 1.6; color: var(--ink-soft); cursor: pointer; }
+.nav-more summary:hover { color: var(--accent); background: var(--surface-2); }
 #nav-toggle { display: none; }
 
 .site-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
