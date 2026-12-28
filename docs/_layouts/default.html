@@ -5,29 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
   <meta name="description" content="{{ site.description }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-  <style>
-    /* 블록 코드 래퍼만 block — div/pre 태그에만 적용, code 태그 제외 */
-    div.highlighter-rouge, div.highlight, pre.highlight, pre {
-      display: block !important;
-      position: static !important;
-    }
-    /* 인라인 code — highlighter-rouge 클래스가 붙어도 inline 유지 */
-    code.highlighter-rouge, :not(pre) > code {
-      display: inline !important;
-    }
-    /* pre 안의 code — 인라인 스타일 초기화 */
-    pre code, pre.highlight code, div.highlight pre code {
-      display: inline !important;
-      background: transparent !important;
-      color: #E8EAF0 !important;
-      border: none !important;
-      padding: 0 !important;
-      border-radius: 0 !important;
-      font-size: inherit !important;
-      white-space: pre !important;
-    }
-  </style>
+  <script>
+    /* 저장해 둔 테마를 화면이 그려지기 전에 적용해 깜빡임을 막는다 */
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var v = localStorage.getItem('ap-doc-theme');
+        if (v === 'light' || v === 'dark') root.setAttribute('data-theme', v);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
 
@@ -35,27 +27,31 @@
 
   <!-- Sidebar Navigation -->
   <nav class="site-nav">
-    <a class="nav-logo" href="{{ '/' | relative_url }}">바이브 코딩</a>
+    <div class="nav-head">
+      <a class="nav-logo" href="{{ '/' | relative_url }}">바이브 코딩</a>
+      <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">메뉴</button>
+    </div>
     <p class="nav-tagline">연구원을 위한 실용 프로그래밍</p>
 
-    <ul>
-      <li><a href="{{ '/' | relative_url }}"{% if page.url == '/' %} class="active"{% endif %}>🏠 커리큘럼 홈</a></li>
+    <div id="nav-links" class="nav-links">
+    <ul class="nav-group">
+      <li><a href="{{ '/' | relative_url }}"{% if page.url == '/' %} class="active"{% endif %}>커리큘럼 홈</a></li>
     </ul>
 
-    <ul style="margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border);">
-      <li style="font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-sub); padding: 0 0.75rem; margin-bottom:0.5rem;">환경 설정</li>
+    <ul class="nav-group">
+      <li class="nav-label">환경 설정</li>
       <li><a href="{{ '/antigravity-setup/' | relative_url }}"{% if page.url contains 'antigravity-setup' %} class="active"{% endif %}>Antigravity 세팅</a></li>
     </ul>
 
-    <ul style="margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border);">
-      <li style="font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-sub); padding: 0 0.75rem; margin-bottom:0.5rem;">자주 보는 문서</li>
+    <ul class="nav-group">
+      <li class="nav-label">자주 보는 문서</li>
       <li><a href="{{ '/prompt-snippets/' | relative_url }}"{% if page.url contains 'prompt-snippets' %} class="active"{% endif %}>프롬프트 스니펫</a></li>
       <li><a href="{{ '/data-routes/' | relative_url }}"{% if page.url contains 'data-routes' %} class="active"{% endif %}>회사 자료와 AI</a></li>
       <li><a href="{{ '/safety-cases/' | relative_url }}"{% if page.url contains 'safety-cases' %} class="active"{% endif %}>사고 난 사례</a></li>
     </ul>
 
-    <ul style="margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border);">
-      <li style="font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-sub); padding: 0 0.75rem; margin-bottom:0.5rem;">기초 가이드</li>
+    <ul class="nav-group">
+      <li class="nav-label">기초 가이드</li>
       <li><a href="{{ '/glossary/' | relative_url }}"{% if page.url contains 'glossary' %} class="active"{% endif %}>용어 사전</a></li>
       <li><a href="{{ '/git-guide/' | relative_url }}"{% if page.url contains 'git-guide' %} class="active"{% endif %}>Git 가이드</a></li>
       <li><a href="{{ '/markdown-guide/' | relative_url }}"{% if page.url contains 'markdown-guide' %} class="active"{% endif %}>Markdown 기초</a></li>
@@ -65,8 +61,8 @@
       <li><a href="{{ '/antigravity-advanced/' | relative_url }}"{% if page.url contains 'antigravity-advanced' %} class="active"{% endif %}>Antigravity 심화</a></li>
     </ul>
 
-    <ul style="margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border);">
-      <li style="font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-sub); padding: 0 0.75rem; margin-bottom:0.5rem;">주차별 실습</li>
+    <ul class="nav-group">
+      <li class="nav-label">주차별 실습</li>
       <li><a href="{{ '/week02-practice/' | relative_url }}"{% if page.url contains 'week02' %} class="active"{% endif %}>Week 2 실습</a></li>
       <li><a href="{{ '/week03-gui/' | relative_url }}"{% if page.url contains 'week03-gui' %} class="active"{% endif %}>Week 3 실습</a></li>
       <li><a href="{{ '/week04-pandas/' | relative_url }}"{% if page.url contains 'week04' %} class="active"{% endif %}>Week 4 데이터 변환</a></li>
@@ -75,16 +71,22 @@
       <li><a href="{{ '/week07_web_scraping/' | relative_url }}"{% if page.url contains 'week07' %} class="active"{% endif %}>Week 7 웹 스크래핑</a></li>
     </ul>
 
-    <ul style="margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border);">
-      <li style="font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-sub); padding: 0 0.75rem; margin-bottom:0.5rem;">개인 프로젝트</li>
+    <ul class="nav-group">
+      <li class="nav-label">개인 프로젝트</li>
       <li><a href="{{ '/week09-project-spec/' | relative_url }}"{% if page.url contains 'week09' %} class="active"{% endif %}>Week 9 사양설계서</a></li>
       <li><a href="{{ '/week10-project-start/' | relative_url }}"{% if page.url contains 'week10' %} class="active"{% endif %}>Week 10 프로젝트 시작</a></li>
     </ul>
+    </div>
   </nav>
 
   <!-- Main Content -->
-  <div style="flex:1; display:flex; flex-direction:column; min-width:0;">
+  <div class="site-body">
     <main class="site-main">
+      <div class="topbar">
+        <button id="theme-toggle" type="button" aria-live="polite">
+          <span class="dot" aria-hidden="true"></span><span id="theme-label">시스템</span>
+        </button>
+      </div>
 
       <article class="page-content">
         {{ content }}
@@ -98,6 +100,52 @@
   </div>
 
 </div>
+
+<script>
+(function () {
+  var KEY = 'ap-doc-theme';
+  var ORDER = ['system', 'light', 'dark'];
+  var LABEL = { system: '시스템', light: '라이트', dark: '다크' };
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  var label = document.getElementById('theme-label');
+
+  function read() {
+    try { var v = localStorage.getItem(KEY); return ORDER.indexOf(v) > -1 ? v : 'system'; }
+    catch (e) { return 'system'; }
+  }
+  function apply(mode) {
+    if (mode === 'system') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', mode);
+    label.textContent = LABEL[mode];
+    btn.setAttribute('aria-label', '테마, 현재 ' + LABEL[mode] + '. 눌러서 전환');
+  }
+  var current = read();
+  apply(current);
+  btn.addEventListener('click', function () {
+    current = ORDER[(ORDER.indexOf(current) + 1) % ORDER.length];
+    apply(current);
+    try { localStorage.setItem(KEY, current); } catch (e) {}
+  });
+
+  /* 좁은 화면의 메뉴 */
+  var navBtn = document.getElementById('nav-toggle');
+  var links = document.getElementById('nav-links');
+  navBtn.addEventListener('click', function () {
+    navBtn.setAttribute('aria-expanded', String(links.classList.toggle('open')));
+  });
+
+  /* 넓은 표는 표 안에서만 옆으로 넘어가게 감싼다 */
+  document.querySelectorAll('.page-content table').forEach(function (t) {
+    if (t.closest('.tbl-wrap')) return;
+    var w = document.createElement('div');
+    w.className = 'tbl-wrap';
+    w.tabIndex = 0;
+    t.parentNode.insertBefore(w, t);
+    w.appendChild(t);
+  });
+})();
+</script>
 
 </body>
 </html>

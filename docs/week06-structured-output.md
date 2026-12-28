@@ -144,14 +144,14 @@ Gemini API를 코드로 쓸 때는 `response_schema` 파라미터로 이걸 넘�
 같은 COA 문서를 첨부하고, 프롬프트만 다르게 넣어보면 LLM의 응답이 완전히 달라집니다.
 
 {::nomarkdown}
-<div style="display:flex; gap:16px; margin:20px 0;">
+<div class="compare">
 
-  <div style="flex:1; border:1.5px solid #d0d0d0; border-radius:8px; padding:16px; background:#fafafa;">
-    <div style="font-weight:bold; color:#888; margin-bottom:10px;">❌ 일반 프롬프트 (형식 미지정)</div>
-    <div style="font-size:0.85em; color:#555; background:#f0f0f0; border-radius:4px; padding:8px; margin-bottom:12px;">
+  <div class="compare-card">
+    <div class="compare-title">❌ 일반 프롬프트 (형식 미지정)</div>
+    <div class="compare-ask">
       "이 COA에서 순도, 수분함량, 보관조건 알려줘."
     </div>
-    <div style="font-size:0.88em; line-height:1.7; color:#333;">
+    <div>
       안녕하세요! 첨부하신 COA 문서를 검토한 결과,
       해당 원료의 순도는 <strong>98.5% 이상</strong>으로 확인됩니다.
       수분 함량의 경우 <strong>0.5% 이하</strong>를 만족하며,
@@ -159,23 +159,23 @@ Gemini API를 코드로 쓸 때는 `response_schema` 파라미터로 이걸 넘�
       명시되어 있습니다. 추가로 궁금하신 사항이 있으시면
       편하게 말씀해 주세요! 😊
     </div>
-    <div style="margin-top:12px; font-size:0.8em; color:#c0392b; font-weight:bold;">
+    <div class="compare-result warn">
       → 항목은 맞지만 자연어 출력 — 코드나 엑셀에 바로 쓸 수 없음
     </div>
   </div>
 
-  <div style="flex:1; border:1.5px solid #1F5795; border-radius:8px; padding:16px; background:#f0f4f9;">
-    <div style="font-weight:bold; color:#1F5795; margin-bottom:10px;">✅ 구조화 프롬프트 (JSON Schema 지정)</div>
-    <div style="font-size:0.85em; color:#555; background:#e8eef5; border-radius:4px; padding:8px; margin-bottom:12px;">
+  <div class="compare-card">
+    <div class="compare-title">✅ 구조화 프롬프트 (JSON Schema 지정)</div>
+    <div class="compare-ask">
       "아래 JSON Schema 형식으로만 답해. 인사말 금지.<br>
       {"type":"object","properties":{"순도":{"type":"string"},"수분함량":{"type":"string"},"보관조건":{"type":"string"}},"required":["순도","수분함량","보관조건"]}"
     </div>
-    <pre style="font-size:0.85em; background:#fff; border:1px solid #c8d8ea; border-radius:4px; padding:10px; margin:0; line-height:1.6;">{
+    <pre>{
   "순도": "98.5% 이상",
   "수분함량": "0.5% 이하",
   "보관조건": "15-25°C, 차광 보관"
 }</pre>
-    <div style="margin-top:12px; font-size:0.8em; color:#1F5795; font-weight:bold;">
+    <div class="compare-result">
       → 필드명·형식 보장 — 코드가 바로 읽고 엑셀에 바로 쓸 수 있음
     </div>
   </div>

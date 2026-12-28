@@ -15,7 +15,7 @@ vibe-coding/
 │   │   └── default.html           # 사이드바 + 본문 레이아웃
 │   ├── assets/
 │   │   └── css/
-│   │       └── style.css          # Light Theme Blue 디자인 시스템
+│   │       └── style.css          # HTML 문서 디자인 가이드 기반 (라이트/다크)
 │   │
 │   ├── index.md                   # 메인 (12주 커리큘럼 개요)
 │   │
@@ -54,7 +54,7 @@ vibe-coding/
 - **URL**: https://arimons.github.io/vibe-coding
 - **소스**: `main` 브랜치 `/docs` 폴더
 - **설정**: Settings → Pages → Branch: `main` / `/docs` → Save
-- **테마**: 커스텀 레이아웃 (Light Theme Blue) — `docs/_layouts/default.html`
+- **테마**: 커스텀 레이아웃 (HTML 문서 디자인 가이드 기반) — `docs/_layouts/default.html`
 
 push 후 1-2분이면 자동 빌드됩니다.
 

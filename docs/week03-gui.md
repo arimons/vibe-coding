@@ -76,12 +76,12 @@ nav_order: 11
 <details>
 <summary>정답 보기 (앱을 먼저 완성한 뒤 여세요)</summary>
 <table>
-<thead><tr><th>파일</th><th>전체 줄</th><th>pH 빈칸</th><th>점도 빈칸</th><th>pH 평균</th><th>점도 평균</th><th>3배 넘게 벗어난 값</th></tr></thead>
+<thead><tr><th>파일</th><th class="numeric">전체 줄</th><th class="numeric">pH 빈칸</th><th class="numeric">점도 빈칸</th><th class="numeric">pH 평균</th><th class="numeric">점도 평균</th><th>3배 넘게 벗어난 값</th></tr></thead>
 <tbody>
-<tr><td>week01</td><td>80</td><td>1</td><td>1</td><td>7.16</td><td>12,461</td><td>없음</td></tr>
-<tr><td>week02</td><td>80</td><td>3</td><td>3</td><td>7.11</td><td>12,304</td><td>pH 1개 (7.65)</td></tr>
-<tr><td>week03</td><td>80</td><td>3</td><td>2</td><td>6.91</td><td>12,084</td><td>pH 2개 (5.77, 5.42)</td></tr>
-<tr><td>week04</td><td>80</td><td>3</td><td>4</td><td>6.80</td><td>11,699</td><td>점도 2개 (8,502, 8,407)</td></tr>
+<tr><td>week01</td><td class="numeric">80</td><td class="numeric">1</td><td class="numeric">1</td><td class="numeric">7.16</td><td class="numeric">12,461</td><td>없음</td></tr>
+<tr><td>week02</td><td class="numeric">80</td><td class="numeric">3</td><td class="numeric">3</td><td class="numeric">7.11</td><td class="numeric">12,304</td><td>pH 1개 (7.65)</td></tr>
+<tr><td>week03</td><td class="numeric">80</td><td class="numeric">3</td><td class="numeric">2</td><td class="numeric">6.91</td><td class="numeric">12,084</td><td>pH 2개 (5.77, 5.42)</td></tr>
+<tr><td>week04</td><td class="numeric">80</td><td class="numeric">3</td><td class="numeric">4</td><td class="numeric">6.80</td><td class="numeric">11,699</td><td>점도 2개 (8,502, 8,407)</td></tr>
 </tbody>
 </table>
 <p>벗어난 값은 파일마다 따로 계산하고, pH와 점도만 본 것입니다. 색 변화량에도 벗어난 값이 몇 개 있습니다.</p>
