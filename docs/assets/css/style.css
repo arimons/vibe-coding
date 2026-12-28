@@ -230,7 +230,8 @@ code, pre, kbd, samp { font-family: var(--font-mono); letter-spacing: normal; }
   white-space: pre;
 }
 /* AI에게 붙여넣는 글(text)은 옆으로 밀지 않고 줄을 바꿔 보여준다 */
-.page-content .language-text pre { white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word; }
+.page-content .language-text pre,
+.page-content pre:has(> code.language-text) { white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word; }
 
 /* 두 결과를 나란히 비교하는 칸 (6주차) */
 .compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 20px 0; }

@@ -82,7 +82,7 @@ AI가 일을 하다가 "이 명령을 실행해도 될까요?"라고 물을 때�
 
 ### 준비
 
-1. AI 작업 앱이 켜지는지 확인합니다. 아직이라면 [세팅 가이드](https://arimons.github.io/vibe-coding/antigravity-setup/)를 먼저 봅니다.
+1. AI 작업 앱이 켜지는지 확인합니다. 아직이라면 [AI 작업 앱 고르고 시작하기](https://arimons.github.io/vibe-coding/ai-tools/)를 먼저 봅니다.
 2. 문서 폴더에 `첫웹앱`이라는 새 폴더를 만듭니다.
 3. 그 안에 `원본` 폴더를 만들고, 강의 자료의 `tutorials/week02-cli/practice/05_image_processing/`에서 `test_image_1.jpg`부터 `test_image_10.jpg`까지 **복사**해 넣습니다.
 4. AI 작업 앱에서 `첫웹앱` 폴더를 엽니다.

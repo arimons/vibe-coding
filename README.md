@@ -20,11 +20,10 @@ vibe-coding/
 │   ├── index.md                   # 메인 (12주 커리큘럼 개요)
 │   │
 │   ├── [환경 설정]
-│   ├── antigravity-setup.md       # Antigravity 설치 및 Rules/Skills 세팅
-│   ├── antigravity-guide.md       # Antigravity 사용 가이드
-│   ├── antigravity-advanced.md    # Antigravity 심화
+│   ├── ai-tools.md                # AI 작업 앱 고르고 시작하기 (Claude Code, Codex, Antigravity, Grok Build)
 │   │
 │   ├── [자주 보는 문서]
+│   ├── skill-or-program.md        # 스킬로 할까, 프로그램으로 만들까?
 │   ├── prompt-snippets.md         # 복사해서 쓰는 프롬프트 스니펫
 │   ├── data-routes.md             # 회사 자료를 AI에 넣어도 될까?
 │   ├── safety-cases.md            # AI에게 맡겼다가 사고 난 사례
@@ -44,7 +43,7 @@ vibe-coding/
 │   ├── week03.5/                  # 예전 터미널 보충 수업 파일 (지금은 쓰지 않음)
 │   └── week04-pandas/ ...         # 4주차부터 주차별 폴더
 │
-└── antigravity-config/            # Antigravity IDE Rules & Skills 설정
+└── antigravity-config/            # 예전 Antigravity용 Rules & Skills 설정 (지금 교재에서는 쓰지 않음)
 ```
 
 ---

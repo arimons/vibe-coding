@@ -265,10 +265,8 @@ IDE 핵심 기능:
    → 버그 찾기 쉬움
 
 바이브 코딩에서:
-Antigravity 사용
-- VS Code 기반
-- Gemini AI 내장
-- MCP로 Context7 연결
+IDE를 직접 다룰 일은 거의 없습니다.
+AI 작업 앱에서 폴더를 열고 대화로 시킵니다.
 ```
 
 ### 터미널 / 명령 프롬프트 / 콘솔
@@ -315,7 +313,7 @@ IDE에 추가하는 기능
 - 기본폰: 전화, 문자만
 - 앱 설치: 카카오톡, 유튜브 등 추가
 
-VS Code/Antigravity:
+VS Code:
 - 기본: 텍스트 편집만
 - Python extension: Python 문법 이해
 - AI extension: 코드 자동 작성
@@ -327,7 +325,6 @@ VS Code/Antigravity:
    - 에러 표시
 
 ✅ AI 도구 중 하나
-   - Antigravity: Gemini 기본 내장
    - VS Code: Copilot, Claude 등 선택
 ```
 
@@ -553,9 +550,8 @@ API 종류:
    - 채팅, 주식 등
 
 바이브 코딩에서:
-Week 7-8에서 AI API 배울 거예요
-- OpenAI API
-- Claude API
+내가 만든 앱 안에서 AI를 불러 쓸 때 만납니다.
+연결은 AI가 해주니, 뜻을 알고 키만 잘 보관하면 됩니다.
 ```
 
 ### URL / 링크 / 주소
@@ -1054,7 +1050,7 @@ Large Language Model
    
 ❌ 최신 정보 부족
    - 학습 데이터 기준
-   - → MCP Context7로 해결!
+   - → "공식 문서에서 확인한 뒤 써줘"라고 부탁
 
 ❌ 수학 약함
    - 계산보다 패턴
@@ -1068,77 +1064,35 @@ LLM = 코딩 조수
 
 ## 🔌 AI 도구 연동
 
-### MCP (Model Context Protocol)
+### 스킬 (Skill)
 ```
-AI가 외부 도구와 소통하는 표준
+AI에게 주는 업무지침서
 
-비유: USB 포트
-- 컴퓨터에 USB 포트
-- 키보드, 마우스, 프린터 연결
-- AI에 MCP 포트
-- 파일, 데이터베이스, 최신 문서 연결
+비유: 새로 온 동료에게 주는 업무 설명서
+- 언제 쓰는지
+- 어떤 순서로 하는지
+- 결과를 어떤 양식으로 주는지
 
-왜 필요?
-
-문제:
-AI: "pandas로 엑셀 읽어"
-→ pandas 1.0 문법으로 코드 생성
-→ 실제 설치된 버전: pandas 2.0
-→ 에러!
-
-LLM 학습 데이터:
-- 2025년 1월까지
-- pandas 2.0 출시: 2025년 2월
-- → 최신 문법 모름
-
-해결책: MCP Context7
-- 실시간으로 pandas 2.0 문서 검색
-- 최신 문법 제공
-- AI가 최신 코드 작성
-
-MCP 서버 종류:
-
-Context7 (필수!):
-- 라이브러리 최신 문서
-- pandas, requests, streamlit 등
-- 구버전 코드 방지
-
-Filesystem:
-- 파일/폴더 접근
-- 코드베이스 읽기
-
-Database:
-- MySQL, PostgreSQL 연결
-- 쿼리 실행
-
-Serena (고급):
-- LSP 기반 코드 분석
-- 함수 참조 찾기
-- 대규모 프로젝트용
-- 바이브 코딩에는 과함
-
-설정 방법 (Antigravity):
-1. 우상단 "..." 클릭
-2. "MCP Servers" 선택
-3. MCP Store 열기
-4. "Context7" 검색
-5. Install 클릭
-6. 완료!
-
-사용 예시:
-
-Context7 없이:
-"pandas로 엑셀 읽기"
-→ pd.read_excel() # 옛날 방식
-
-Context7 사용:
-"pandas로 엑셀 읽기"
-→ AI가 Context7에서 최신 문서 확인
-→ pd.read_excel(engine='openpyxl') # 최신 방식
+한 번 적어두면 다음에는 자료만 주면 됩니다.
+코드를 쓸 필요는 없습니다.
 
 바이브 코딩에서:
-✅ Context7만 설치하면 됨
-❌ 다른 MCP는 불필요
+읽고 판단하는 반복 업무 → 스킬
+규칙이 정해진 계산과 변환 → 프로그램
+```
+
+### MCP (Model Context Protocol)
+```
+AI 작업 앱을 다른 프로그램에 연결하는 공통 규격
+
+비유: USB 포트
+- 모양이 같으니 무엇이든 꽂을 수 있음
+- 메일, 캘린더, 문서 저장소 등을 연결
+
+앱에서는 "커넥터", "플러그인"이라는 이름으로 보이기도 합니다.
+
+바이브 코딩에서:
+뜻만 알아두면 됩니다. 직접 설정할 일은 거의 없습니다.
 ```
 
 ---
@@ -1410,14 +1364,14 @@ streamlit deploy
 ```
 1. CLI: 명령어로 실행 (자동화 핵심)
 2. Web: 브라우저에서 실행 (Streamlit)
-3. IDE: 코드 에디터 (Antigravity)
+3. AI 작업 앱: 폴더를 열고 대화로 일을 시키는 앱
 4. 터미널: 명령어 입력 화면
 5. 패키지: 남이 만든 코드 (pandas)
 6. API: 프로그램끼리 소통 (OpenAI)
 7. 에러: 프로그램 멈춤 (디버깅 대상)
 8. 함수: 코드 묶음 (재사용)
 9. 프롬프트: AI한테 주는 명령 (핵심 스킬)
-10. MCP: AI에게 최신 문서 제공 (Context7)
+10. 스킬: AI에게 주는 업무지침서
 ```
 
 ---
