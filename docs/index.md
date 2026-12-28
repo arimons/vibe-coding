@@ -202,8 +202,8 @@ nav_order: 1
 - Streamlit GUI로 변환·분석 규칙을 직접 조작하면서 결과 확인
 
 #### 시연 (20분)
-1. sample_raw.csv 열어서 문제점 파악 → app.py로 변환 시연
-2. 장비 Raw Data(cholesterol, fatty acid) → app_analysis.py로 취합·시각화 시연
+1. sample_raw.csv 열어서 문제점 파악 → app_solution.py로 변환 시연
+2. 장비 Raw Data(cholesterol, fatty acid) → app_analysis_solution.py로 취합·시각화 시연
 
 #### 실습 (60분)
 - **Part 1 — 변환기** (`streamlit run app.py`)

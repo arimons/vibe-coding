@@ -54,3 +54,6 @@ __pycache__/
 tutorials/week07-scraper/playwright_profile/
 tutorials/week07-scraper/saved_scrapes/
 
+# 회사 PPT 템플릿 (사내 공유 파일을 각자 넣어 쓰고, 저장소에는 올리지 않음)
+*.pptx
+*.potx

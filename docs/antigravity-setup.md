@@ -157,62 +157,23 @@ AI가 가상환경 생성부터 안내한다면 설치가 정상적으로 된 �
 
 ---
 
-## Antigravity 추가 설정 (권장)
+## 허락 창은 켜두세요
 
-설치 스크립트와 별개로, Antigravity 앱에서 직접 해주면 좋은 설정이 두 가지 있습니다.  
-AI가 터미널 명령을 실행할 때마다 일일이 승인을 눌러야 하는 불편함을 없애줍니다.
+AI가 터미널 명령을 실행하기 전에 "실행해도 될까요?" 하고 묻는 창이 뜹니다. 번거로워 보여도 **자동 실행으로 바꾸지 마세요.** 파일을 지우거나 밖으로 보내는 명령을 사람이 멈출 수 있는 마지막 자리입니다.
 
----
+우측 상단 톱니바퀴 → **Open Antigravity User Settings** → Terminal 섹션에서 `Terminal Command Auto Execution`이 **Request Review**(실행 전 승인 요청)인지 확인해두세요. 버전에 따라 이름과 위치가 조금 다를 수 있습니다.
 
-### 1. Auto Accept 익스텐션 설치
+> **허락 창이 뜨면 세 가지만 보세요.**
+>
+> 1. **지우는 일인가?** 무엇이 지워지는지 묻고, 되돌릴 수 있을 때만 허락합니다.
+> 2. **설치하는 일인가?** 왜 필요한지 한 줄로 묻습니다.
+> 3. **밖으로 보내는 일인가?** 어떤 내용이 어디로 가는지 묻습니다.
 
-Antigravity에는 터미널 명령 실행 전 "Run command?" 확인창이 뜨는 버그가 있습니다.  
-설정을 자동 실행으로 바꿔도 계속 물어보는 경우가 많아서, 이를 해결하는 익스텐션을 설치합니다.
-
-**익스텐션 패널 열기**
-
-에디터 왼쪽 사이드바에서 아래 아이콘을 클릭합니다.
-
-![익스텐션 아이콘](images/antigravity-extension-icon.png)
-
-검색창에 아래를 입력합니다:
+모르겠으면 이렇게 말하면 됩니다.
 
 ```
-antigravity-auto-accept
+이 명령이 뭘 하는지, 되돌릴 수 있는지 쉬운 말로 알려줘.
 ```
-
-또는 브라우저에서 직접 설치:
-> [open-vsx.org/extension/pesosz/antigravity-auto-accept](https://open-vsx.org/extension/pesosz/antigravity-auto-accept)
-
----
-
-### 2. Terminal Command Auto Execution 설정
-
-**설정 열기**
-
-우측 상단 톱니바퀴 아이콘 클릭 → **Open Antigravity User Settings** (`Ctrl+,`)
-
-![설정 메뉴](images/antigravity-settings-menu.png)
-
-**Terminal 섹션에서 변경**
-
-`Terminal Command Auto Execution` 항목을 **Always Proceed** 로 변경합니다.
-
-![터미널 설정](images/antigravity-terminal-settings.png)
-
-| 옵션 | 동작 |
-|------|------|
-| **Always Proceed** | Deny list에 없는 명령은 전부 자동 실행 |
-| Request Review | 모든 명령 실행 전 승인 요청 |
-
-> **Deny list란?**  
-> "이것만큼은 자동 실행하지 마라"는 명령어를 직접 등록하는 목록입니다.  
-> **기본값은 비어있습니다** — 필요에 따라 직접 추가하면 됩니다.  
-> 예: `rm -rf`, `del /f /s` 같은 대량 삭제 명령을 넣어두면 안전합니다.
-
-> **Planning 검토는 그대로 유지하세요.**  
-> Terminal 자동 실행과 Plan 검토는 별개 설정입니다.  
-> "AI가 뭘 할지"는 계획 단계에서 확인하고, "어떻게 실행할지"는 자동으로 두는 게 좋은 균형입니다.
 
 ---
 

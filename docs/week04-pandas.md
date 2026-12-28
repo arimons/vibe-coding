@@ -571,7 +571,7 @@ V3_S103  →  방문차수: 3,  피험자: 103
 
 ## Part 1 — 데이터 변환기 만들기
 
-> `app.py`는 완성된 레퍼런스입니다. 지금부터 이 앱을 처음부터 직접 만들어봅니다.
+> 완성된 레퍼런스는 `app_solution.py`입니다. 지금부터 같은 앱을 `app.py`라는 이름으로 처음부터 직접 만들어봅니다.
 
 ### 작업 방식
 
@@ -595,7 +595,7 @@ git commit -m "v1: 파일 업로드 및 미리보기"
 
 ```bash
 cd tutorials/week04-pandas
-streamlit run app.py
+streamlit run app_solution.py
 ```
 
 ---
@@ -645,7 +645,7 @@ tutorials/week04-pandas/ 폴더에 app.py를 만들어줘.
 조건:
 - 파일이 업로드되기 전에는 안내 메시지 표시
 - CSV는 utf-8-sig 인코딩으로 읽기
-- 테스트용 샘플 파일 위치: tutorials/week04-pandas/sample_raw.csv
+- 테스트용 샘플 파일 위치: tutorials/week04-pandas/data/sample_raw.csv
 ```
 
 ```bash
@@ -726,8 +726,10 @@ git commit -m "final: 원본 비교 및 파일명 지정 저장"
 
 ## Part 2 — 분석 파이프라인 (`app_analysis.py`)
 
+완성된 레퍼런스를 먼저 확인합니다. 직접 만드는 파일 이름은 `app_analysis.py`입니다.
+
 ```bash
-streamlit run app_analysis.py
+streamlit run app_analysis_solution.py
 ```
 
 > Part 1이 범용 변환기라면, Part 2는 **장비 Raw Data → 취합 → 통계 → 시각화**까지

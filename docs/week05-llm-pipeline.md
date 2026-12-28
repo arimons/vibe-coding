@@ -90,6 +90,7 @@ pip install pdfplumber pymupdf pillow google-genai python-dotenv streamlit
 
 ```
 GEMINI_API_KEY=여기에_키_붙여넣기
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
 > `.env` 파일은 절대 GitHub에 올리지 마세요. `.gitignore`에 추가되어 있는지 확인하세요.
@@ -244,7 +245,7 @@ def page_image_to_markdown(page_image: Image.Image) -> str:
     page_image.save(buf, format="PNG")
 
     response = client.models.generate_content(
-        model="gemini-3.1-flash-lite-preview",
+        model=os.getenv("GEMINI_MODEL"),   # .env에 적은 모델 이름
         contents=[
             GEMINI_PROMPT,
             types.Part.from_bytes(
@@ -254,6 +255,9 @@ def page_image_to_markdown(page_image: Image.Image) -> str:
     )
     return response.text.strip()
 ```
+
+> **모델 이름은 코드가 아니라 `.env`에 적습니다.** AI 모델은 몇 달 만에 종료되기도 합니다.
+> "모델을 찾을 수 없습니다" 오류가 나면 AI에게 "Gemini 공식 문서에서 지금 쓸 수 있는 모델 이름을 확인해서 `.env`의 `GEMINI_MODEL`을 바꿔줘"라고 하면 됩니다.
 
 ### CLI 실행
 
@@ -439,6 +443,25 @@ pandoc output_ko.md -o output_ko.docx --reference-doc=Template.docx
 
 > `Template.docx`는 내용이 아닌 **스타일만** 참조합니다. Word에서 "스타일 편집"으로
 > 제목/본문/표 스타일을 회사 양식에 맞게 설정해두면, 변환 결과물이 그 스타일을 따릅니다.
+
+### 발표자료(PPT)로 만들고 싶다면
+
+회사 템플릿 파일은 이 저장소에 넣어두지 않았습니다. 이렇게 준비하세요.
+
+1. 사내에 공유된 **공용 PPT 템플릿**을 내려받습니다.
+2. 작업 폴더에 `회사템플릿.pptx`라는 이름으로 넣습니다.
+3. AI에게 이렇게 요청합니다.
+
+```
+이 폴더의 회사템플릿.pptx로 output_ko.md 내용을 발표자료로 만들어줘.
+
+- 템플릿의 마스터, 글꼴, 색, 로고 위치는 바꾸지 마
+- 템플릿에 들어 있는 레이아웃만 골라 써줘
+- 템플릿 원본은 그대로 두고 새 파일로 저장해줘
+- 다 만들면 슬라이드마다 어떤 레이아웃을 썼는지 표로 보여줘
+```
+
+> 템플릿 파일은 GitHub 같은 외부 저장소에 올리지 마세요. 이 저장소에서는 `.pptx`와 `.potx` 파일이 올라가지 않도록 막아두었습니다.
 
 ---
 

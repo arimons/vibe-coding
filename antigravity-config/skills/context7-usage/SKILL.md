@@ -11,16 +11,9 @@ description: Use when the user mentions LLM, AI API, Gemini, OpenAI, Claude API,
 - 임베딩, 멀티모달, 파일 업로드 등 API 기능 사용 시
 - → **모델명·클래스명·메서드명은 학습 데이터 기준으로 틀릴 수 있음. 반드시 최신 문서 확인**
 
-### ❗ LLM 모델명 기준 (Context7 조회 전 참고용 — 반드시 조회로 최종 확인)
-> AI 모델은 수시로 업데이트됩니다. 아래는 이 Skill 작성 시점 기준이며,
-> **실제 코드 작성 전 반드시 Context7로 최신 모델명을 재확인하세요.**
-> 아래 모델명이 조회 결과와 다르면 조회 결과를 우선합니다.
-
-| 제공사 | 권장 모델 (현재 기준) | 피해야 할 구버전 예시 |
-|--------|----------------------|----------------------|
-| Google Gemini | `gemini-3.1-pro-preview` | `gemini-1.5-flash`, `gemini-2.0-*`, `gemini-3-pro-preview` |
-| OpenAI | Context7로 확인 | `gpt-3.5-*`, 오래된 preview 버전 |
-| Anthropic | Context7로 확인 | 구버전 claude-2, claude-instant |
+### ❗ LLM 모델명
+> 모델은 몇 달 만에 종료되기도 합니다. 그래서 이 문서에는 모델 이름을 적어두지 않습니다.
+> 코드를 쓰기 직전에 제공사 공식 문서에서 지금 쓸 수 있는 이름과 종료 예정일을 확인하세요.
 
 - 모델명을 **기억에 의존해 임의로 작성하지 말 것** — 반드시 Context7 문서 기반으로 작성
 - `-latest` 같은 alias는 언제든 가리키는 모델이 바뀔 수 있으므로 명시적 모델명 사용 권장

@@ -12,8 +12,7 @@ import glob
 import json
 import streamlit as st
 import pandas as pd
-from scraper import scrape_sephora_product as scrape_playwright
-from selenium_scraper import scrape_sephora_product as scrape_selenium
+from scraper import scrape_sephora_product
 
 st.set_page_config(page_title="Sephora Premium Scraper", layout="wide")
 
@@ -103,7 +102,6 @@ def render_result(data):
 
 def main():
     st.sidebar.title("Sephora Scraper")
-    engine = st.sidebar.selectbox("Scraping Engine", ["Playwright", "Selenium (Undetected)"])
     mode = st.sidebar.radio("Navigation", ["New Scrape", "View Saved Results"])
     
     if mode == "New Scrape":
@@ -112,13 +110,10 @@ def main():
         
         if st.button("Start Extraction"):
             if url:
-                with st.spinner(f"Extracting data via {engine}..."):
+                with st.spinner("Extracting data..."):
                     try:
-                        if engine == "Playwright":
-                            result = scrape_playwright(url, target_review_count=review_count)
-                        else:
-                            result = scrape_selenium(url, target_review_count=review_count)
-                            
+                        result = scrape_sephora_product(url, target_review_count=review_count)
+
                         st.success(f"Extraction successful! {len(result['images'])} images · {len(result['reviews'])} reviews")
                         if result.get('_reviews_file'):
                             st.caption(f"📄 Reviews saved → `{result['_reviews_file']}`")

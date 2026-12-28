@@ -3,7 +3,6 @@ import json
 import time
 from datetime import datetime
 from playwright.sync_api import sync_playwright
-from playwright_stealth import stealth_sync
 
 
 def close_popup(page, selector, label="popup"):
@@ -32,21 +31,16 @@ def scrape_sephora_product(url, target_review_count=20):
                 user_data_dir=user_data_dir,
                 headless=False, 
                 channel="chrome",
-                args=["--disable-blink-features=AutomationControlled"],
-                ignore_default_args=["--enable-automation"],
                 viewport={"width": 1280, "height": 800},
             )
         except Exception:
             context = p.chromium.launch_persistent_context(
                 user_data_dir=user_data_dir,
                 headless=False,
-                args=["--disable-blink-features=AutomationControlled"],
-                ignore_default_args=["--enable-automation"],
                 viewport={"width": 1280, "height": 800},
             )
 
         page = context.new_page()
-        stealth_sync(page)
 
         # ── Step 0: Warm up (Homepage visit for cookies) ──────────────────
         print("Warm up: Visiting homepage for session cookies...")

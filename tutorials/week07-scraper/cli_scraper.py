@@ -1,24 +1,16 @@
 import argparse
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
-from playwright_stealth import stealth_sync
 
 def extract_sephora_data(url: str):
     try:
         with sync_playwright() as p:
-            # 봇 차단을 피하기 위해 headless 모드로 브라우저 실행
-            browser = p.chromium.launch(
-                headless=True,
-                args=["--disable-blink-features=AutomationControlled", "--disable-web-security"]
-            )
+            # 화면을 띄우지 않고(headless) 브라우저 실행
+            browser = p.chromium.launch(headless=True)
             context = browser.new_context(
-                viewport={"width": 1280, "height": 800},
-                user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                viewport={"width": 1280, "height": 800}
             )
             page = context.new_page()
-            
-            # 추가적인 봇 탐지 우회 적용 (stealth)
-            stealth_sync(page)
             
             page.goto(url, wait_until="domcontentloaded", timeout=60000)
             

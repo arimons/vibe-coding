@@ -117,7 +117,7 @@ def extract_structured(text: str, schema: dict) -> dict:
 {text}
 """
     response = client.models.generate_content(
-        model="gemini-3.1-flash-lite-preview",
+        model=os.getenv("GEMINI_MODEL"),  # .env에 적은 모델 이름
         contents=prompt
     )
 

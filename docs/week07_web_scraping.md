@@ -270,8 +270,7 @@ LLM에게 "이 HTML에서 뭘 뽑아줘"라고 하려면, HTML을 먼저 LLM에 
 import requests
 
 url = "수집할 URL"
-headers = {"User-Agent": "Mozilla/5.0"}
-response = requests.get(url, headers=headers)
+response = requests.get(url)
 
 with open("page.html", "w", encoding="utf-8") as f:
     f.write(response.text)
@@ -435,6 +434,8 @@ Excel 저장 완료 ✅
 
 API를 직접 찾으면 HTML 파싱 없이 **JSON으로 깔끔하게** 데이터를 받아올 수 있습니다. 복잡한 HTML 구조를 파헤칠 필요 없이, 원하는 데이터만 딱 오는 것입니다.
 
+> ⚠️ **찾았다고 다 써도 되는 것은 아닙니다.** 요청에 붙어 있는 키(passkey, token 등)는 그 사이트가 자기 화면을 위해 받은 것입니다. 우리에게 준 키가 아니므로 복사해서 쓰지 않습니다. 사이트가 외부 사용자에게 공식으로 열어둔 API만 씁니다.
+
 ---
 
 ### 정적 페이지인지 동적 페이지인지 판단하기
@@ -447,7 +448,7 @@ Step 1. Ctrl+U (View Source) → Ctrl+F로 원하는 텍스트(가격, 브랜드
         → 없으면: Step 2로
 
 Step 2. F12 → Network → Fetch/XHR에서 JSON 응답 확인
-        → 원하는 데이터가 JSON에 있으면: API 직접 호출 (가장 깔끔) ✅
+        → 원하는 데이터가 JSON에 있으면: 외부에 공개된 공식 API인지 확인하고 사용 ✅
         → 없으면: Step 3으로
 
 Step 3. 동적 렌더링 필요 → Playwright 사용 (심화)
@@ -544,31 +545,19 @@ View Source에서 `ld+json`을 검색하면 특별한 것을 발견할 수 있�
 
 ---
 
-### 5-4. 리뷰 API — 수천 건 리뷰를 깔끔하게
+### 5-4. 리뷰 수천 건이 필요하다면 — 공식 창구부터
 
-F12 → Network → Fetch/XHR에서 리뷰 탭을 클릭하면 이런 요청이 잡힙니다:
+JSON-LD에는 리뷰가 최대 10개까지만 들어 있습니다. 전체가 필요할 때 Network 탭에 보이는 리뷰 API를 따라 부르고 싶어지지만, 그 API와 키는 Sephora가 리뷰 서비스 업체와 계약해서 쓰는 것입니다. 우리 것이 아닙니다.
 
-```
-https://api.bazaarvoice.com/data/reviews.json
-  ?Filter=ProductId:P94421
-  &Limit=6
-  &Offset=0     ← 이것만 6씩 올리면 다음 페이지
-  ...
-```
+대신 이 순서로 확인합니다.
 
-`Offset` 값을 0, 6, 12, 18... 로 바꿔가며 요청하면 전체 리뷰(4000건 이상)를 브라우저 없이 다 받아올 수 있습니다. 응답이 JSON이라 파싱도 간단합니다:
-
-| 필드 | JSON 키 | R&D 활용 예시 |
-|---|---|---|
-| 별점 | `Rating` | 평점 분포 분석 |
-| 리뷰 본문 | `ReviewText` | 성분 키워드 빈도 분석 |
-| 피부타입 | `ContextDataValues.skinType.ValueLabel` | 타겟 피부타입 파악 |
-| 나이대 | `ContextDataValues.ageRange.ValueLabel` | 소비자층 분석 |
-| 추천 여부 | `IsRecommended` | 추천율 집계 |
+1. **공식 API나 데이터 제공 메뉴가 있는가?** 있으면 내 이름으로 키를 발급받아 씁니다.
+2. **이용약관이 자동 수집을 허락하는가?** 애매하면 사이트에 문의하거나 사내 법무에 묻습니다.
+3. **둘 다 아니라면** 화면에 공개된 요약(평점, 리뷰 수, 대표 리뷰)까지만 씁니다.
 
 ---
 
-## 6. 스크래퍼 설계 전략 (3트랙)
+## 6. 스크래퍼 설계 전략 (2트랙 + 공식 API)
 
 Sephora 하나의 상품 페이지에서도 데이터 종류에 따라 최적 방법이 다릅니다.
 
@@ -577,12 +566,12 @@ Sephora 하나의 상품 페이지에서도 데이터 종류에 따라 최적 �
     ↓
 [ HTML 수집 ]  requests.get(url)
     ↓
-┌──────────────┬──────────────────┬──────────────────┐
-│  1트랙        │  2트랙            │  3트랙            │
-│  JSON-LD     │  DOM 셀렉터       │  리뷰 API        │
-│  상품명/가격  │  별점/성분/이미지  │  리뷰 대량 수집   │
-│  난이도 ⭐    │  난이도 ⭐⭐       │  난이도 ⭐⭐       │
-└──────────────┴──────────────────┴──────────────────┘
+┌──────────────┬──────────────────┐
+│  1트랙        │  2트랙            │
+│  JSON-LD     │  DOM 셀렉터       │
+│  상품명/가격  │  별점/성분/이미지  │
+│  난이도 ⭐    │  난이도 ⭐⭐       │
+└──────────────┴──────────────────┘
     ↓
 [ pandas DataFrame → Excel 저장 ]
 ```
@@ -599,7 +588,7 @@ from bs4 import BeautifulSoup
 import json
 
 url = "https://www.sephora.com/product/...-P94421"
-res = requests.get(url, headers={"User-Agent": "Mozilla/5.0"})
+res = requests.get(url)
 soup = BeautifulSoup(res.text, "html.parser")
 
 ld = soup.find("script", type="application/ld+json")
@@ -635,35 +624,17 @@ ing_text = "\n".join(lines)
 
 ---
 
-### 3트랙: 리뷰 API 호출
+### 공식 API가 있는 사이트라면
 
-Network 탭에서 찾은 API 엔드포인트를 직접 호출합니다.
+페이지를 긁지 않고 공식 API를 쓰는 쪽이 가장 빠르고 오래갑니다. 사이트 디자인이 바뀌어도 깨지지 않고, 요청 한도도 문서에 적혀 있습니다. 논문을 모을 때 쓰는 PubMed가 좋은 예입니다.
 
-```python
-import requests, time
+```
+PubMed에서 [검색어]로 논문을 찾아 표로 모으는 Python 코드를 작성해줘.
 
-PASSKEY = "calXm2DyQVjcCy9agq85vmTJv5ELuuBCF2sdg4BnJzJus"
-PRODUCT = "P94421"
-all_reviews = []
-offset  = 0
-
-while True:
-    params = {
-        "Filter": f"ProductId:{PRODUCT}",
-        "Limit": 6, "Offset": offset,
-        "passkey": PASSKEY, "apiversion": "5.4",
-    }
-    data = requests.get(
-        "https://api.bazaarvoice.com/data/reviews.json", params=params
-    ).json()
-
-    all_reviews.extend(data["Results"])
-    print(f"{len(all_reviews)} / {data['TotalResults']} 수집 완료")
-
-    if offset + 6 >= data["TotalResults"]:
-        break
-    offset += 6
-    time.sleep(5)   # 서버 부하 방지
+- 웹페이지를 긁지 말고 PubMed 공식 API(E-utilities)를 써줘
+- 요청 제한은 공식 문서대로 지켜줘
+- 제목, 저널, 발행일, 초록, 링크를 표로 만들고 output.xlsx로 저장
+- 검색된 건수와 실제로 가져온 건수를 함께 보여줘
 ```
 
 ---
@@ -685,8 +656,7 @@ while True:
 | 상황 | 대응 |
 |---|---|
 | 실행은 됐는데 결과가 비어있음 | 셀렉터가 틀렸거나 동적 페이지일 가능성 → Elements 탭에서 재확인 |
-| 요청이 막힘 (403 오류) | User-Agent 헤더 추가, 혹은 요청 간격 늘리기 |
-| passkey 만료 | Network 탭에서 새 요청 잡아서 passkey 갱신 |
+| 요청이 막힘 (403 오류) | 사이트가 거절한 것입니다. 우회하지 말고 멈춘 뒤, 공식 API나 이용 허락 방법이 있는지 확인 |
 | 전성분이 지저분하게 들어옴 | LLM에게 정제 규칙 설명하고 후처리 코드 추가 요청 |
 
 ---
@@ -813,7 +783,6 @@ URL 사이에 3초 대기 넣어줘.
 | 주제 | 설명 |
 |---|---|
 | Playwright | JS가 실행되어야 나타나는 동적 데이터, 클릭·스크롤 시뮬레이션 |
-| Playwright Network 감지 | API passkey 만료 시 자동 재추출 |
 | Web Agent | AI가 직접 브라우저를 조작하는 자동화 에이전트 |
 
 ---
@@ -968,29 +937,25 @@ p.css-1b4yla5 b
 
 ---
 
-### Step 4. Headless 차단 여부 확인
+### Step 4. 접근해도 되는지 확인
 
-**네 번째 프롬프트:**
-headless 접근 허용되는지 확인도 가능해?
+**네 번째 프롬프트 (이렇게 물어보세요):**
+이 사이트에서 자동으로 수집해도 되는지 확인해줘. robots.txt와 이용약관에 자동 수집 관련 내용이 있는지 찾아서 근거 문장과 함께 알려줘.
 
-> AI가 한 일: `robots.txt` 확인, 응답 헤더 분석, 봇 감지 스크립트 탐지.
+> 이 사례를 만들 때 AI가 한 일: `robots.txt` 확인, 응답 헤더 분석, 봇 감지 스크립트 탐지.
 
 **분석 결과:**
-서버: istio-envoy (자체 Kubernetes 인프라, Cloudflare 없음)
-봇 감지 스택:
 
-Human Security (구 PerimeterX): UUID/UUID/p.js 패턴
-reCAPTCHA v3: 백그라운드 silent 스코어링 (팝업 없음)
-fp.min.js: 브라우저 핑거프린팅
+| 확인한 것 | 내용 | 뜻 |
+|---|---|---|
+| `robots.txt` | `/product/` 경로에 Disallow 없음, `Crawl-delay: 5` | 요청 사이를 5초 이상 띄워야 함 |
+| 봇 감지 | Human Security, reCAPTCHA v3 등 사용 | 자동 접속을 반기지 않는다는 신호 |
+| 이용약관 | 이 사례에서는 확인하지 않았음 | `robots.txt`가 열려 있어도 약관은 따로 확인하고, 사람이 직접 읽고 판단 |
 
-robots.txt:
-
-/product/ 경로: Disallow 없음 (접근 허용)
-Crawl-delay: 5 (요청 간 5초 간격 권고)
-**대응 전략:**
-- `playwright-stealth` 플러그인으로 `navigator.webdriver` 숨김
-- User-Agent를 실제 Chrome 최신 버전으로 설정
-- 요청 간 2~5초 랜덤 딜레이 + Crawl-delay 5초 준수
+**접근 원칙:**
+- 브라우저인 척 위장하거나 봇 감지를 피하는 도구는 쓰지 않습니다.
+- 막히면 거기서 멈춥니다. 막혔다는 것 자체가 사이트의 대답입니다.
+- 이 사례는 상품 한두 개를 천천히 열어보는 교육용 실습입니다. 여러 상품을 정기적으로 모으려면 공식 창구나 허락이 먼저입니다.
 
 **팝업 처리 (해외 IP 접속 시):**
 ```python
@@ -1050,7 +1015,7 @@ python scraper.py "https://www.sephora.com/product/..."
 
 ### 📌 프롬프트 3 — scraper.py 실제 구현
 scraper.py에 실제 스크래핑 로직을 구현해줘.
-환경: Python + Playwright + playwright-stealth
+환경: Python + Playwright
 ────── 수집 전략 ──────
 [1단계] requests로 HTML 파싱 → JSON-LD 추출
 대상: script[type="application/ld+json"] 중 @type == "ProductGroup"
@@ -1066,54 +1031,10 @@ scraper.py에 실제 스크래핑 로직을 구현해줘.
 id, title=name, body=description,
 rating=reviewRating.ratingValue, date=datePublished
 [2단계] Playwright → 전성분 + 리뷰 pagination
-봇 우회:
-- playwright-stealth 적용
-- User-Agent: 실제 Chrome 최신 버전
-- 요청 간 random.uniform(2, 5) 딜레이
-팝업 처리:
-- [role="dialog"] 감지 → [data-at="modal_close"] 클릭
-전성분 추출:
-- [data-at="ingredients"] 클릭 후 대기
-- 다음 형제 div 전체 innerText 가져오기
-- "Aqua" 시작 위치부터 슬라이싱
-- "The list of ingredients" 이전까지만 사용
-리뷰 수집 (2페이지~, max 100개):
-- 섹션 로드 대기: #ratings-reviews-container [data-comp*="Pagination"]
-- 리뷰 아이템: [data-comp="Review Review BaseComponent "]
-- 각 항목 추출:
-rating    → [data-comp*="StarRating"] aria-label 파싱
-date      → [data-at="time_posted"] innerText
-title     → h3 innerText (없으면 None)
-body      → h3 다음 형제 div (XPath):
-//div[@data-comp="Review Review BaseComponent "]
-//h3/following-sibling::div[1]
-skin_type → 리뷰 내 span 중 텍스트에 "skin" 포함된 것 (없으면 None)
-- 페이지 전환: [aria-label="Next page"] 클릭
-- 종료 조건: 버튼 disabled OR 수집량 >= max_reviews
-────── 셀렉터 원칙 ──────
-data-at, data-comp, aria-* 속성 우선 사용
-css-* 클래스명 단독 사용 금지 (동적 해시값, 빌드마다 변경됨)
-scraper.py에 실제 스크래핑 로직을 구현해줘.
-환경: Python + Playwright + playwright-stealth
-────── 수집 전략 ──────
-[1단계] requests로 HTML 파싱 → JSON-LD 추출
-대상: script[type="application/ld+json"] 중 @type == "ProductGroup"
-추출 항목:
-- brand       = data["brand"]["name"]
-- product_name = data["name"]
-- product_id  = data["productGroupID"]
-- image_url   = data["image"]
-- avg_rating  = data["aggregateRating"]["ratingValue"]
-- review_count = data["aggregateRating"]["reviewCount"]
-- SKU 매칭: URL의 skuId와 hasVariant[].sku 일치 항목에서 price 추출
-- reviews (1페이지, 최대 10개):
-id, title=name, body=description,
-rating=reviewRating.ratingValue, date=datePublished
-[2단계] Playwright → 전성분 + 리뷰 pagination
-봇 우회:
-- playwright-stealth 적용
-- User-Agent: 실제 Chrome 최신 버전
-- 요청 간 random.uniform(2, 5) 딜레이
+접근 원칙:
+- 요청 사이 5초 이상 대기 (robots.txt의 Crawl-delay 준수)
+- 봇 감지를 피하는 도구나 위장 설정은 쓰지 않기
+- 접속이 거절되면 다시 시도하지 말고, 멈춘 이유를 보여주고 끝내기
 팝업 처리:
 - [role="dialog"] 감지 → [data-at="modal_close"] 클릭
 전성분 추출:
@@ -1213,14 +1134,14 @@ sephora-scraper/
 DOM을 긁기 전에 `<script type="application/ld+json">`을 확인하는 습관.  
 가격, 평점, 리뷰 본문을 JavaScript 없이 안정적으로 가져올 수 있다.
 
-**3. 봇 감지를 이해하고 접근한다**  
-`robots.txt` → 응답 헤더 → 스크립트 패턴 순으로 확인.  
-허용된 범위에서, 적절한 딜레이와 함께, stealth 설정으로 접근한다.
+**3. 접근해도 되는지부터 확인한다**  
+공식 API → 이용약관 → `robots.txt` 순으로 확인한다.  
+허용된 범위에서 천천히 접근하고, 막히면 우회하지 않고 멈춘다.
 
 **4. GUI는 항상 마지막이다**  
 데이터 구조(models.py) → 핵심 로직(scraper.py) → 검증 → GUI 순서.  
 출력 형태를 모르는 상태에서 GUI를 먼저 만들면 나중에 전부 다시 짜야 한다.
 
 **5. AI와의 대화는 탐색 과정이다**  
-"셀렉터 찾아줘" → "이거 불안정하지 않아?" → "더 좋은 방법 없어?" → "차단 여부 확인해줘"  
+"셀렉터 찾아줘" → "이거 불안정하지 않아?" → "더 좋은 방법 없어?" → "수집해도 되는지 확인해줘"  
 한 번에 완벽한 프롬프트를 쓰는 것이 아니라, 대화를 통해 점점 정밀하게 좁혀간다.

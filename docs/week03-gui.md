@@ -6,7 +6,7 @@ nav_order: 11
 
 # Week 3 실습 - Streamlit GUI
 
-📖 개념 먼저 읽고 오셨나요? → [Streamlit 가이드](https://arimons.github.io/vibe-coding/streamlit-guide/)
+📖 개념 먼저 읽고 오셨나요? → [Streamlit 가이드](https://arimons.github.io/vibe-coding/streamlit/)
 
 ---
 

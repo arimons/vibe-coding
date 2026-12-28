@@ -5,15 +5,8 @@ def extract_sephora_product_info(url: str) -> dict:
     """
     세포라 상품 URL에서 브랜드명과 상품명을 추출합니다.
     """
-    # 봇 차단을 우회하기 위해 일반적인 브라우저의 User-Agent를 사용합니다.
-    headers = {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8',
-        'Accept-Language': 'en-US,en;q=0.9',
-    }
-    
     try:
-        response = requests.get(url, headers=headers)
+        response = requests.get(url, timeout=30)
         response.raise_for_status()
         
         soup = BeautifulSoup(response.text, 'html.parser')

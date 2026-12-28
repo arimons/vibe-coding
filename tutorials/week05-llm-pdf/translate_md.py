@@ -29,7 +29,8 @@ if not GEMINI_API_KEY:
     sys.exit(1)
 
 client = genai.Client(api_key=GEMINI_API_KEY)
-MODEL_NAME = "gemini-3.1-flash-lite-preview"
+# 모델은 자주 종료됩니다. 바꿀 때는 .env의 GEMINI_MODEL만 고치면 됩니다.
+MODEL_NAME = os.getenv("GEMINI_MODEL") or "gemini-3.5-flash-lite"
 
 # 용어집 추출에 보낼 최대 텍스트 길이 (토큰 절약)
 GLOSSARY_MAX_CHARS = 80_000
