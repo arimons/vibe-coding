@@ -88,4 +88,4 @@ streamlit run app.py
 
 ## 다음 단계
 
-→ [Week 3 실습 — 검산할 수 있는 화면](https://arimons.github.io/vibe-coding/week03-gui/)
+→ [Week 3 실습 — 그래프가 맞는지 확인하기](https://arimons.github.io/vibe-coding/week03-gui/)

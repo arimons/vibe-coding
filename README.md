@@ -24,10 +24,10 @@ vibe-coding/
 │   ├── antigravity-guide.md       # Antigravity 사용 가이드
 │   ├── antigravity-advanced.md    # Antigravity 심화
 │   │
-│   ├── [매주 곁에 두기]
-│   ├── prompt-snippets.md         # 지시문 조각 모음
-│   ├── data-routes.md             # 자료의 세 갈래 길
-│   ├── safety-cases.md            # 편안함의 대가 (사고 사례, 안전한 실험)
+│   ├── [자주 보는 문서]
+│   ├── prompt-snippets.md         # 복사해서 쓰는 프롬프트 스니펫
+│   ├── data-routes.md             # 회사 자료를 AI에 넣어도 될까?
+│   ├── safety-cases.md            # AI에게 맡겼다가 사고 난 사례
 │   │
 │   ├── [기초 가이드]
 │   ├── glossary.md                # 용어 사전
@@ -65,12 +65,12 @@ push 후 1-2분이면 자동 빌드됩니다.
 | 주차 | 주제 |
 |------|------|
 | Week 1 | 시연: AI로 무엇이 가능한가 |
-| Week 2 | 첫 웹앱과 안전 원칙 |
-| Week 3 | 검산할 수 있는 화면 |
+| Week 2 | 첫 웹앱 만들고 안전하게 쓰기 |
+| Week 3 | 그래프가 맞는지 확인하기 |
 | Week 4 | 데이터 변환·분석 (Excel) |
 | Week 5 | PDF 문서 처리 + LLM API 입문 |
 | Week 6 | 문서에서 표로 뽑기 (Structured Output) |
 | Week 7 | 웹에서 자료 모으기 |
-| Week 8 | 오래 쓰는 도구로 (교재 준비 중) |
+| Week 8 | 만든 앱을 계속 쓰고 나누기 (교재 준비 중) |
 | Week 9 | 개인 프로젝트 기획 |
 | Week 10-12 | 직접 실습: 만들기, 맞추기, 발표 |
